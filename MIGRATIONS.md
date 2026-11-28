@@ -26,5 +26,8 @@ Update this list every time a migration file is run. Put it next to the migratio
 - [x] `008_add_inventory_items.sql`: dev
 - [ ] `008_add_inventory_items.sql`: prod
 
-- [x] `009_update_event_inventory.sql`: dev
-- [ ] `009_update_event_inventory.sql`: prod
+- [x] `009_add_status_to_event_inventory.sql`: dev
+- [ ] `009_add_status_to_event_inventory.sql`: prod
+
+- [x] `010_add_position_to_event_inventory.sql`: dev
+- [ ] `010_add_position_to_event_inventory.sql`: prod

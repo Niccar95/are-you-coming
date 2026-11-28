@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getCountdownState } from "../utils/countdown";
+import { getCountdownState } from "../helpers/countdown";
 
 interface DateProps {
   eventDate: Date;

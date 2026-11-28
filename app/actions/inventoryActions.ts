@@ -6,6 +6,7 @@ import {
   addEventInventoryItem,
   getEventInventories,
   getInventoryCatalogue,
+  saveEventInventoryOrder,
 } from "../services/inventoryService";
 import { getEventById } from "../services/eventService";
 import { toPlainObjects } from "../utils/toPlainObject";
@@ -61,4 +62,21 @@ export async function addInventoryItemAction(
   }
 
   await addEventInventoryItem(eventId, inventoryItemId, quantity, status);
+}
+
+export async function saveInventoryOrderAction(
+  eventId: number,
+  status: EventInventoryItemStatus,
+  orderedIds: number[],
+) {
+  const session = await auth();
+  if (!session?.user?.id) throw new Error("Unauthorized");
+
+  const event = await getEventById(eventId);
+  if (!event) throw new Error("Event not found.");
+  if (String(event.userId) !== String(session.user.id)) {
+    throw new Error("Forbidden.");
+  }
+
+  await saveEventInventoryOrder(eventId, status, orderedIds);
 }

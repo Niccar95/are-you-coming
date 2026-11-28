@@ -1,4 +1,4 @@
--- 009_update_event_inventory.sql
+-- 009_add_status_to_event_inventory.sql
 -- Update to event inventory table to also have a status property
 
 BEGIN;

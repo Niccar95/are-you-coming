@@ -33,7 +33,7 @@ export const getEventInventories = async (
      JOIN events ON event_inventory.event_id = events.id
      WHERE event_inventory.event_id = $1
      AND events.user_id = $2
-     ORDER BY event_inventory.id DESC`,
+     ORDER BY event_inventory.position ASC, event_inventory.id ASC`,
     [eventId, userId],
   );
 
@@ -96,4 +96,20 @@ export const addEventInventoryItem = async (
     item.quantity,
     item.status,
   );
+};
+
+export const saveEventInventoryOrder = async (
+  eventId: number,
+  status: EventInventoryItemStatus,
+  orderedIds: number[],
+) => {
+  for (let i = 0; i < orderedIds.length; i++) {
+    await pool.query(
+      `INSERT INTO event_inventory (event_id, inventory_item_id, quantity, status, position)
+       VALUES ($1, $2, 0, $3, $4)
+       ON CONFLICT (event_id, inventory_item_id)
+       DO UPDATE SET status = $3, position = $4`,
+      [eventId, orderedIds[i], status, i],
+    );
+  }
 };

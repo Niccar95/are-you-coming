@@ -57,6 +57,7 @@ const EventActions = ({
   const modalRef = useClickOutside(confirmDelete, closeModal);
 
   const handleInventoryClick = async () => {
+    setInventoryData(null);
     setIsManagingInventory(true);
     try {
       setInventoryData(await getInventoryData(id));
@@ -148,6 +149,7 @@ const EventActions = ({
           eventInventory={inventoryData?.eventInventory ?? []}
           inventoryCatalogue={inventoryData?.inventoryCatalogue ?? []}
           eventId={id}
+          isLoading={inventoryData === null}
         />
       )}
     </>

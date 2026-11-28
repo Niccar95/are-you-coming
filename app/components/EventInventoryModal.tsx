@@ -1,18 +1,25 @@
 "use client";
 
 import { DragDropProvider } from "@dnd-kit/react";
+import { move } from "@dnd-kit/helpers";
+
+import { isSortable } from "@dnd-kit/react/sortable";
 import InventoryModalContent from "./InventoryModalContent";
 import { EventInventoryItem, InventoryCatalogueItem } from "../lib/types";
 import { useState } from "react";
-import { addInventoryItemAction } from "../actions/inventoryActions";
-
-type ItemId = string | number;
+import {
+  type Columns,
+  getInventoryColumns,
+  saveInventoryOrder,
+} from "../helpers/inventoryHelpers";
+import Spinner from "./Spinner";
 
 interface InventoryModalProps {
   onClose: () => void;
   eventInventory: EventInventoryItem[];
   inventoryCatalogue: InventoryCatalogueItem[];
   eventId: number;
+  isLoading: boolean;
 }
 
 const EventInventoryModal = ({
@@ -20,57 +27,71 @@ const EventInventoryModal = ({
   eventInventory,
   inventoryCatalogue,
   eventId,
+  isLoading,
 }: InventoryModalProps) => {
-  const [pendingIds, setPendingIds] = useState<ItemId[]>(
-    eventInventory
-      .filter((item) => item.status === "pending")
-      .map((item) => item.inventoryItemId),
-  );
-  const [inventoryIds, setInventoryIds] = useState<ItemId[]>(
-    eventInventory
-      .filter((item) => item.status === "in_inventory")
-      .map((item) => item.inventoryItemId),
+  const [columns, setColumns] = useState<Columns>(
+    getInventoryColumns(eventInventory),
   );
 
   return (
     <DragDropProvider
+      onDragOver={(event) => {
+        if (!isSortable(event.operation.source)) return;
+        setColumns((prev) => move(prev, event) as Columns);
+      }}
       onDragEnd={async (event) => {
         if (event.canceled) return;
 
         const { source, target } = event.operation;
-        if (!source || !target) return;
+        if (!source) return;
 
-        const itemId = source.id;
+        if (isSortable(source)) {
+          await saveInventoryOrder(columns, eventId);
+          return;
+        }
+
+        if (!target) return;
+
+        let column: "pending" | "in_inventory" | null = null;
 
         if (target.id === "pending" || target.id === "in_inventory") {
-          setPendingIds((prev) => prev.filter((id) => id !== itemId));
-          setInventoryIds((prev) => prev.filter((id) => id !== itemId));
-
-          if (target.id === "pending") {
-            setPendingIds((prev) => [...prev, itemId]);
-          } else {
-            setInventoryIds((prev) => [...prev, itemId]);
-          }
-
-          try {
-            await addInventoryItemAction(
-              eventId,
-              Number(source.id),
-              0,
-              target.id,
-            );
-          } catch (error) {
-            console.error("Save failed:", error);
-          }
+          column = target.id;
+        } else if (columns.pending.includes(target.id)) {
+          column = "pending";
+        } else if (columns.in_inventory.includes(target.id)) {
+          column = "in_inventory";
         }
+
+        if (!column) return;
+
+        const updatedColumnItems = [...columns[column]];
+        const index = updatedColumnItems.indexOf(target.id);
+
+        if (index === -1) {
+          updatedColumnItems.push(source.id);
+        } else {
+          updatedColumnItems.splice(index, 0, source.id);
+        }
+
+        const updatedColumns = {
+          pending: columns.pending,
+          in_inventory: columns.in_inventory,
+        };
+
+        updatedColumns[column] = updatedColumnItems;
+
+        setColumns(updatedColumns);
+        await saveInventoryOrder(updatedColumns, eventId);
       }}
     >
       <InventoryModalContent
         onClose={onClose}
         inventoryCatalogue={inventoryCatalogue}
-        pendingIds={pendingIds}
-        inventoryIds={inventoryIds}
+        pendingIds={columns.pending}
+        inventoryIds={columns.in_inventory}
       />
+
+      {isLoading && <Spinner />}
     </DragDropProvider>
   );
 };
