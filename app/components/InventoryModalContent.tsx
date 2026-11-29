@@ -10,7 +10,6 @@ import {
 
 import { useDroppable } from "@dnd-kit/react";
 import DraggableInventoryList from "./DraggableInventoryList";
-import DraggableInventoryItem from "./DraggableInventoryItem";
 import SortableInventoryItem from "./SortableInventoryItem";
 
 interface InventoryProps {
