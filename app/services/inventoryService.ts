@@ -113,3 +113,16 @@ export const saveEventInventoryOrder = async (
     );
   }
 };
+
+export const updateInventoryItemQuantity = async (
+  eventId: number,
+  inventoryItemId: number,
+  quantity: number,
+) => {
+  await pool.query(
+    `UPDATE event_inventory
+     SET quantity = $3
+     WHERE event_id = $1 AND inventory_item_id = $2`,
+    [eventId, inventoryItemId, quantity],
+  );
+};

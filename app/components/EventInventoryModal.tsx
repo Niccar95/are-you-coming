@@ -89,6 +89,8 @@ const EventInventoryModal = ({
         inventoryCatalogue={inventoryCatalogue}
         pendingIds={columns.pending}
         inventoryIds={columns.in_inventory}
+        eventId={eventId}
+        eventInventory={eventInventory}
       />
 
       {isLoading && <Spinner />}

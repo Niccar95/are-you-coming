@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 import useClickOutside from "../hooks/useClickOutside";
-import { InventoryCatalogueItem, InventoryCategory } from "../lib/types";
+import {
+  EventInventoryItem,
+  InventoryCatalogueItem,
+  InventoryCategory,
+} from "../lib/types";
 
 import { useDroppable } from "@dnd-kit/react";
 import DraggableInventoryList from "./DraggableInventoryList";
@@ -14,6 +18,8 @@ interface InventoryProps {
   inventoryCatalogue: InventoryCatalogueItem[];
   pendingIds: (string | number)[];
   inventoryIds: (string | number)[];
+  eventId: number;
+  eventInventory: EventInventoryItem[];
 }
 
 const CATEGORIES: { name: InventoryCategory; emoji: string; bg: string }[] = [
@@ -28,6 +34,8 @@ const InventoryModalContent = ({
   inventoryCatalogue,
   pendingIds,
   inventoryIds,
+  eventId,
+  eventInventory,
 }: InventoryProps) => {
   const modalRef = useClickOutside(true, onClose);
 
@@ -135,6 +143,12 @@ const InventoryModalContent = ({
                       item={item}
                       index={index}
                       column="pending"
+                      eventId={eventId}
+                      quantity={
+                        eventInventory.find(
+                          (row) => row.inventoryItemId === item.id,
+                        )?.quantity ?? 0
+                      }
                     />
                   ))
                 )}
@@ -160,6 +174,12 @@ const InventoryModalContent = ({
                       item={item}
                       index={index}
                       column="in_inventory"
+                      eventId={eventId}
+                      quantity={
+                        eventInventory.find(
+                          (row) => row.inventoryItemId === item.id,
+                        )?.quantity ?? 0
+                      }
                     />
                   ))
                 )}
