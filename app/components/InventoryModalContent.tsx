@@ -11,6 +11,7 @@ import {
 import { useDroppable } from "@dnd-kit/react";
 import DraggableInventoryList from "./DraggableInventoryList";
 import SortableInventoryItem from "./SortableInventoryItem";
+import { Check, Settings2 } from "lucide-react";
 
 interface InventoryProps {
   onClose: () => void;
@@ -38,8 +39,14 @@ const InventoryModalContent = ({
 }: InventoryProps) => {
   const modalRef = useClickOutside(true, onClose);
 
+  const [manageMode, setManageMode] = useState(false);
+
   const [selectedCategory, setSelectedCategory] =
     useState<InventoryCategory | null>(null);
+
+  const toggleManageMode = () => {
+    setManageMode(!manageMode);
+  };
 
   const placedIds = [...pendingIds, ...inventoryIds];
 
@@ -70,7 +77,19 @@ const InventoryModalContent = ({
         ref={modalRef}
         className="card modal md:max-w-[90%]! h-full flex flex-col"
       >
-        <h2 className="text-title mb-4">Inventory Manager</h2>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-title">Inventory Manager</h2>
+
+          <button
+            type="button"
+            onClick={toggleManageMode}
+            aria-pressed={manageMode}
+            className="btn-outline-violet flex items-center gap-2"
+          >
+            {manageMode ? <Check size={16} /> : <Settings2 size={16} />}
+            {manageMode ? "Done" : "Manage Inventory"}
+          </button>
+        </div>
 
         <div className="flex flex-col md:flex-row gap-3 md:gap-6 flex-1 min-h-0">
           <div className="flex flex-col gap-3 w-full md:w-1/3">
@@ -148,6 +167,7 @@ const InventoryModalContent = ({
                           (row) => row.inventoryItemId === item.id,
                         )?.quantity ?? 0
                       }
+                      manageMode={manageMode}
                     />
                   ))
                 )}
@@ -179,6 +199,7 @@ const InventoryModalContent = ({
                           (row) => row.inventoryItemId === item.id,
                         )?.quantity ?? 0
                       }
+                      manageMode={manageMode}
                     />
                   ))
                 )}

@@ -1,13 +1,13 @@
 "use client";
 
-import { ClipboardList, Pencil, Trash2, X } from "lucide-react";
+import { ClipboardList, Pencil } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import EditEventForm from "./EditEventForm";
-import useClickOutside from "../hooks/useClickOutside";
 import EventInventoryModal from "./EventInventoryModal";
 import { EventInventoryItem, InventoryCatalogueItem } from "../lib/types";
 import { getInventoryData } from "../actions/inventoryActions";
+import DeleteButton from "./DeleteButton";
 
 interface EventActionsProps {
   id: number;
@@ -46,15 +46,11 @@ const EventActions = ({
     inventoryCatalogue: InventoryCatalogueItem[];
   } | null>(null);
 
-  const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
-
-  const closeModal = useCallback(() => setConfirmDelete(false), []);
   const onClose = useCallback(() => {
     setIsEditing(false);
     setIsManagingInventory(false);
     setInventoryData(null);
   }, []);
-  const modalRef = useClickOutside(confirmDelete, closeModal);
 
   const handleInventoryClick = async () => {
     setInventoryData(null);
@@ -67,11 +63,16 @@ const EventActions = ({
   };
 
   const handleDelete = async () => {
-    await fetch("/api/events", {
+    const response = await fetch("/api/events", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id }),
     });
+
+    if (!response.ok) {
+      throw new Error("Failed to delete event.");
+    }
+
     if (redirect) {
       router.push(redirect);
     } else {
@@ -94,38 +95,13 @@ const EventActions = ({
         >
           <Pencil size={16} className="md:w-3.5 md:h-3.5" />
         </button>
-        <button
-          onClick={() => setConfirmDelete(true)}
-          className="btn-danger py-1.5! px-2! md:py-1! md:px-1.5!"
-        >
-          <Trash2 size={16} className="md:w-3.5 md:h-3.5" />
-        </button>
-      </div>
 
-      {confirmDelete && (
-        <div className="modal-overlay">
-          <div ref={modalRef} className="card danger-modal">
-            <h3 className="form-heading">Delete Event</h3>
-            <p className="text-body mb-6">
-              Are you sure you want to delete this event? This cannot be undone.
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={handleDelete}
-                className="btn-danger flex items-center gap-2"
-              >
-                <Trash2 size={16} /> Delete
-              </button>
-              <button
-                onClick={closeModal}
-                className="btn-secondary flex items-center gap-2"
-              >
-                <X size={16} /> Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+        <DeleteButton
+          onDelete={handleDelete}
+          title="Delete Event"
+          message="Are you sure you want to delete this event? This cannot be undone."
+        />
+      </div>
 
       {isEditing && (
         <EditEventForm

@@ -1,30 +1,73 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, fireEvent, waitFor } from "@testing-library/react";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import {
+  render,
+  fireEvent,
+  waitFor,
+  screen,
+  cleanup,
+} from "@testing-library/react";
 import DeleteButton from "./DeleteButton";
 
-const refresh = vi.fn();
-
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ refresh }),
-}));
+afterEach(() => {
+  cleanup();
+});
 
 describe("DeleteButton", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    global.fetch = vi.fn().mockResolvedValue({ ok: true });
+  it("opens the confirmation modal when clicked", () => {
+    const onDelete = vi.fn();
+
+    render(
+      <DeleteButton
+        onDelete={onDelete}
+        title="Delete Event"
+        message="Are you sure you want to delete this event?"
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Delete Event" }));
+
+    expect(
+      screen.getByText("Are you sure you want to delete this event?"),
+    ).toBeInTheDocument();
+    expect(onDelete).not.toHaveBeenCalled();
   });
 
-  it("sends a DELETE request and refreshes the router when clicked", async () => {
-    render(<DeleteButton id={42} />);
+  it("closes the modal when Cancel is clicked", () => {
+    const onDelete = vi.fn();
 
-    fireEvent.click(document.getElementById("delete-event-42") as HTMLElement);
+    render(
+      <DeleteButton
+        onDelete={onDelete}
+        title="Delete Event"
+        message="Are you sure you want to delete this event?"
+      />,
+    );
 
-    await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
+    fireEvent.click(screen.getByRole("button", { name: "Delete Event" }));
+    fireEvent.click(screen.getByRole("button", { name: /cancel/i }));
 
-    expect(global.fetch).toHaveBeenCalledWith("/api/events", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: 42 }),
+    expect(
+      screen.queryByText("Are you sure you want to delete this event?"),
+    ).not.toBeInTheDocument();
+    expect(onDelete).not.toHaveBeenCalled();
+  });
+
+  it("calls onDelete when deletion is confirmed", async () => {
+    const onDelete = vi.fn().mockResolvedValue(undefined);
+
+    render(
+      <DeleteButton
+        onDelete={onDelete}
+        title="Delete Event"
+        message="Are you sure you want to delete this event?"
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Delete Event" }));
+    fireEvent.click(screen.getByRole("button", { name: /^delete$/i }));
+
+    await waitFor(() => {
+      expect(onDelete).toHaveBeenCalledTimes(1);
     });
   });
 });

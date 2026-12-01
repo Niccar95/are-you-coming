@@ -3,6 +3,7 @@
 import { auth } from "@/auth";
 import { EventInventoryItemStatus } from "../lib/types";
 import {
+  deleteInventoryItem,
   getEventInventories,
   getInventoryCatalogue,
   saveEventInventoryOrder,
@@ -75,4 +76,20 @@ export async function updateQuantityAction(
   }
 
   await updateInventoryItemQuantity(eventId, inventoryItemId, quantity);
+}
+
+export async function deleteInventoryItemAction(
+  eventId: number,
+  inventoryItemId: number,
+) {
+  const session = await auth();
+  if (!session?.user?.id) throw new Error("Unauthorized");
+
+  const event = await getEventById(eventId);
+  if (!event) throw new Error("Event not found.");
+  if (String(event.userId) !== String(session.user.id)) {
+    throw new Error("Forbidden.");
+  }
+
+  await deleteInventoryItem(eventId, inventoryItemId);
 }

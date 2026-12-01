@@ -26,7 +26,6 @@ const Calendar = ({ allEvents }: EventListProps) => {
   const [year, setYear] = useState<number>(new Date().getFullYear());
   const [showEventCard, setShowEventCard] = useState<boolean>(false);
   const [activeCellIndex, setActiveCellIndex] = useState<number | null>(null);
-  const [selectedEvents, setSelectedEvents] = useState<EventType[]>([]);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
   const closePopup = useCallback(() => {
@@ -36,21 +35,17 @@ const Calendar = ({ allEvents }: EventListProps) => {
 
   const popupRef = useClickOutside(showEventCard, closePopup);
 
-  useEffect(() => {
-    if (!showEventCard || !selectedDate) return;
+  const selectedEvents = selectedDate
+    ? allEvents.filter((item) => {
+        const eventDate = new Date(item.eventDate);
 
-    const updatedEvents = allEvents.filter((item) => {
-      const eventDate = new Date(item.eventDate);
-
-      return (
-        eventDate.getDate() === selectedDate.getDate() &&
-        eventDate.getMonth() === selectedDate.getMonth() &&
-        eventDate.getFullYear() === selectedDate.getFullYear()
-      );
-    });
-
-    setSelectedEvents(updatedEvents);
-  }, [allEvents, selectedDate, showEventCard]);
+        return (
+          eventDate.getDate() === selectedDate.getDate() &&
+          eventDate.getMonth() === selectedDate.getMonth() &&
+          eventDate.getFullYear() === selectedDate.getFullYear()
+        );
+      })
+    : [];
 
   const today = new Date();
   const currentDate = today.getDate();
@@ -106,14 +101,13 @@ const Calendar = ({ allEvents }: EventListProps) => {
     }
   };
 
-  const handleEventCard = (event: EventType[], key: number, date: Date) => {
+  const handleEventCard = (key: number, date: Date) => {
     if (key === activeCellIndex) {
       setShowEventCard(false);
       setActiveCellIndex(null);
     } else {
       setShowEventCard(true);
       setActiveCellIndex(key);
-      setSelectedEvents(event);
       setSelectedDate(date);
     }
   };
@@ -136,7 +130,7 @@ const Calendar = ({ allEvents }: EventListProps) => {
       <div
         key={i}
         className={`border border-zinc-100 p-1 md:p-2 h-20 md:h-28 text-xs md:text-sm transition-colors flex flex-col cursor-pointer ${i < firstMonthDay ? "bg-zinc-50 text-zinc-300 cursor-default!" : "text-zinc-700 hover:border-violet-200"} ${events.length > 0 ? " hover:border-violet-300" : ""} ${currentDate === monthDate && currentMonth === monthIndex && currentYear === year ? "bg-violet-50" : ""}`}
-        onClick={() => handleEventCard(events, i, cellDate)}
+        onClick={() => handleEventCard(i, cellDate)}
       >
         {monthDate > 0 && (
           <p className="font-medium flex items-center gap-1 shrink-0">

@@ -100,3 +100,14 @@ export const updateInventoryItemQuantity = async (
     [eventId, inventoryItemId, quantity],
   );
 };
+
+export const deleteInventoryItem = async (
+  eventId: number,
+  inventoryItemId: number,
+) => {
+  await pool.query(
+    `DELETE FROM event_inventory
+     WHERE event_id = $1 AND inventory_item_id = $2`,
+    [eventId, inventoryItemId],
+  );
+};
