@@ -12,7 +12,7 @@ interface UpcomingEventsProps {
 }
 
 const UpcomingEvents = ({ events }: UpcomingEventsProps) => {
-  const [manageMode, setManageMode] = useState(false);
+  const [manageMode, setManageMode] = useState<boolean>(false);
 
   const toggleManageMode = () => {
     setManageMode(!manageMode);
@@ -27,16 +27,8 @@ const UpcomingEvents = ({ events }: UpcomingEventsProps) => {
         onClick={toggleManageMode}
         className="btn-outline-violet self-start flex items-center gap-2"
       >
-        {manageMode ? (
-          <>
-            {" "}
-            <Check size={16} /> Done
-          </>
-        ) : (
-          <>
-            <Settings2 size={16} /> Manage Events
-          </>
-        )}
+        {manageMode ? <Check size={16} /> : <Settings2 size={16} />}
+        {manageMode ? "Done" : "Manage Events"}
       </button>
       <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 list-none">
         {events.map((event) => (

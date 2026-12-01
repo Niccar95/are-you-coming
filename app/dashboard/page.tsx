@@ -7,7 +7,7 @@ import { CalendarPlus } from "lucide-react";
 import {
   filterPastEvents,
   filterUpcomingEvents,
-} from "../utils/eventFiltering";
+} from "../helpers/eventHelpers";
 import { getResponseLogs } from "../services/attendeeService";
 import EventsOverviewCard from "../components/EventsOverviewCard";
 import RecentActivityCard from "../components/RecentActivityCard";

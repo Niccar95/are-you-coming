@@ -7,7 +7,7 @@ import {
   getGlobalPrompt,
   setGlobalPrompt,
   wasInstallable,
-} from "../utils/globalPrompt";
+} from "../helpers/globalPrompt";
 
 const InstallCard = () => {
   const [isInstallable, setIsInstallable] = useState(false);

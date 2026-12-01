@@ -1,11 +1,12 @@
 import { getEvents } from "../services/eventService";
 import SortControls from "../components/SortControls";
 import { Suspense } from "react";
-import { sortByDate } from "../utils/eventSorting";
+
 import {
   filterUpcomingEvents,
   filterPastEvents,
-} from "../utils/eventFiltering";
+  sortByDate,
+} from "../helpers/eventHelpers";
 import UpcomingEvents from "../components/UpcomingEvents";
 import { toPlainObjects } from "../utils/toPlainObject";
 import PastEvents from "../components/PastEvents";

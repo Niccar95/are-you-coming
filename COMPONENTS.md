@@ -89,8 +89,8 @@ hover:scale-[1.02] transition-all duration-300
 **State pattern:**
 
 ```ts
-const [loading, setLoading] = useState(false);
-const [error, setError] = useState("");
+const [loading, setLoading] = useState<boolean>(false);
+const [error, setError] = useState<boolean>("");
 // Flow: validate → setLoading(true) → setError("") → fetch → catch setError(...) → finally setLoading(false) → router.refresh()
 ```
 
@@ -113,7 +113,7 @@ Selected state: `border-violet-400 text-violet-600`
 
 ## Pills / Badges
 
-Standard pill — icon + text:
+### Standard pill — icon + text:
 
 ```jsx
 <span className="bg-violet-100 text-violet-700 text-xs font-medium px-3 py-1 rounded-full inline-flex items-center gap-1 max-w-full">
@@ -131,6 +131,25 @@ Glass variant (on dark/image backgrounds):
 bg-white/20 backdrop-blur-sm text-white
 ```
 
+### Action Pill
+
+A clickable pill. Same look as the standard pill, but it is a `<button>`, has a leading `Plus` icon, and reacts to hover. Used for adding items, e.g. inventory catalogue items.
+
+```jsx
+<button
+  type="button"
+  className="bg-violet-100 text-violet-700 text-xs font-medium px-3 py-1 rounded-full inline-flex items-center gap-1 max-w-full cursor-pointer transition-colors hover:bg-violet-200"
+>
+  <Plus size={12} className="shrink-0" />
+  <span>Label</span>
+</button>
+```
+
+- Always a `<button type="button">`, never a `<span>`.
+- Standard pills are display-only. Use the action pill only when clicking does something.
+- Icon is `Plus`, `size={12}`, with `shrink-0`.
+- In a flex column, add `self-start` so it doesn't stretch.
+
 ---
 
 ## Buttons
@@ -145,6 +164,44 @@ bg-white/20 backdrop-blur-sm text-white
 Compact size override (e.g. calendar nav): `py-1! px-1.5! md:py-1.5! md:px-2.5!`
 
 Icon buttons always: `flex items-center gap-2`
+
+---
+
+### Segmented Tabs
+
+A connected button group used to switch between views or sections, such as Pending and In Inventory. Suitable for mobile navigation.
+
+```jsx
+<div className="md:hidden flex rounded-md overflow-hidden border border-zinc-200">
+  <button
+    type="button"
+    onClick={() => setActiveMobileColumn("pending")}
+    aria-pressed={activeMobileColumn === "pending"}
+    className={`flex-1 px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
+      activeMobileColumn === "pending"
+        ? "bg-violet-600 text-white"
+        : "text-zinc-600 hover:bg-zinc-50"
+    }`}
+  >
+    Pending
+    <span className="ml-1 opacity-80">({pendingItems.length})</span>
+  </button>
+
+  <button
+    type="button"
+    onClick={() => setActiveMobileColumn("in_inventory")}
+    aria-pressed={activeMobileColumn === "in_inventory"}
+    className={`flex-1 px-3 py-2 text-xs font-medium transition-colors cursor-pointer border-l border-zinc-200 ${
+      activeMobileColumn === "in_inventory"
+        ? "bg-violet-600 text-white"
+        : "text-zinc-600 hover:bg-zinc-50"
+    }`}
+  >
+    In Inventory
+    <span className="ml-1 opacity-80">({inventoryItems.length})</span>
+  </button>
+</div>
+```
 
 ---
 

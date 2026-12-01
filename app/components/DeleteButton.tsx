@@ -1,32 +1,83 @@
 "use client";
 
-import { X } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { Trash2, X } from "lucide-react";
+import { useCallback, useState } from "react";
+import useClickOutside from "../hooks/useClickOutside";
 
 interface DeleteButtonProps {
-  id: number;
+  onDelete: () => void | Promise<void>;
+  title?: string;
+  message?: string;
 }
 
-const DeleteButton = ({ id }: DeleteButtonProps) => {
-  const router = useRouter();
+const DeleteButton = ({
+  onDelete,
+  title = "Delete",
+  message = "Are you sure you want to delete this? This cannot be undone.",
+}: DeleteButtonProps) => {
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const closeModal = useCallback(() => {
+    if (!isDeleting) setConfirmDelete(false);
+  }, [isDeleting]);
+
+  const modalRef = useClickOutside(confirmDelete, closeModal);
 
   const handleDelete = async () => {
-    await fetch("/api/events", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
-    });
-    router.refresh();
+    try {
+      setIsDeleting(true);
+      await onDelete();
+      setConfirmDelete(false);
+    } catch (error) {
+      console.error("Delete failed:", error);
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   return (
-    <button
-      id={`delete-event-${id}`}
-      onClick={handleDelete}
-      className="btn-danger absolute top-2 right-2"
-    >
-      <X size={16} />
-    </button>
+    <>
+      <button
+        type="button"
+        onClick={() => setConfirmDelete(true)}
+        className="btn-danger py-1.5! px-2! md:py-1! md:px-1.5!"
+        aria-label={title}
+      >
+        <Trash2 size={16} />
+      </button>
+
+      {confirmDelete && (
+        <div className="modal-overlay">
+          <div ref={modalRef} className="card danger-modal">
+            <h3 className="form-heading">{title}</h3>
+
+            <p className="text-body mb-6">{message}</p>
+
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={handleDelete}
+                disabled={isDeleting}
+                className="btn-danger flex items-center gap-2"
+              >
+                <Trash2 size={16} />
+                {isDeleting ? "Deleting..." : "Delete"}
+              </button>
+
+              <button
+                type="button"
+                onClick={closeModal}
+                disabled={isDeleting}
+                className="btn-secondary flex items-center gap-2"
+              >
+                <X size={16} /> Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 
