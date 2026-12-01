@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { JSX, useCallback, useEffect, useState } from "react";
+import { JSX, useCallback, useState } from "react";
 import useClickOutside from "../hooks/useClickOutside";
 import { EventType } from "../lib/types";
 import EventForm from "./EventForm";
