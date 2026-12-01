@@ -20,6 +20,7 @@ interface InventoryProps {
   inventoryIds: (string | number)[];
   eventId: number;
   eventInventory: EventInventoryItem[];
+  onDeleteItem: (itemId: number) => void;
 }
 
 const CATEGORIES: { name: InventoryCategory; emoji: string; bg: string }[] = [
@@ -36,6 +37,7 @@ const InventoryModalContent = ({
   inventoryIds,
   eventId,
   eventInventory,
+  onDeleteItem,
 }: InventoryProps) => {
   const modalRef = useClickOutside(true, onClose);
 
@@ -43,6 +45,11 @@ const InventoryModalContent = ({
 
   const [selectedCategory, setSelectedCategory] =
     useState<InventoryCategory | null>(null);
+
+  // NEW: Track which column is active on mobile
+  const [activeMobileColumn, setActiveMobileColumn] = useState<
+    "pending" | "in_inventory"
+  >("pending");
 
   const toggleManageMode = () => {
     setManageMode(!manageMode);
@@ -77,7 +84,7 @@ const InventoryModalContent = ({
         ref={modalRef}
         className="card modal md:max-w-[90%]! h-full flex flex-col"
       >
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-col items-start gap-4 md:flex-row md:items-center justify-between mb-4">
           <h2 className="text-title">Inventory Manager</h2>
 
           <button
@@ -139,14 +146,54 @@ const InventoryModalContent = ({
                 />
               </div>
             </section>
+
+            {/* Mobile tabs */}
+            <div className="md:hidden flex rounded-md overflow-hidden border border-zinc-200">
+              <button
+                type="button"
+                onClick={() => setActiveMobileColumn("pending")}
+                aria-pressed={activeMobileColumn === "pending"}
+                className={`flex-1 px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                  activeMobileColumn === "pending"
+                    ? "bg-violet-600 text-white"
+                    : "text-zinc-600 hover:bg-zinc-50"
+                }`}
+              >
+                Pending
+                <span className="ml-1 opacity-80">({pendingItems.length})</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveMobileColumn("in_inventory")}
+                aria-pressed={activeMobileColumn === "in_inventory"}
+                className={`flex-1 px-3 py-2 text-xs font-medium transition-colors cursor-pointer border-l border-zinc-200 ${
+                  activeMobileColumn === "in_inventory"
+                    ? "bg-violet-600 text-white"
+                    : "text-zinc-600 hover:bg-zinc-50"
+                }`}
+              >
+                In Inventory
+                <span className="ml-1 opacity-80">
+                  ({inventoryItems.length})
+                </span>
+              </button>
+            </div>
           </div>
 
-          <div className="flex-1 flex flex-row gap-0 md:gap-6 min-h-0">
-            <section className="flex-1 flex flex-col min-h-0">
-              <h3 className="text-body font-semibold mb-2">Pending</h3>
+          <div className="flex-1 flex flex-col md:flex-row gap-0 md:gap-6 min-h-0">
+            {/* Hide Pending on mobile when In Inventory is selected */}
+            <section
+              className={`flex-1 flex flex-col min-h-0 ${
+                activeMobileColumn === "pending" ? "" : "hidden"
+              } md:flex`}
+            >
+              <h3 className="hidden md:block text-body font-semibold mb-2">
+                Pending
+              </h3>
               <div
                 ref={pendingRef}
-                className={`flex-1 rounded-l-lg md:rounded-lg bg-zinc-50/50 border border-zinc-200 p-2 md:p-4 overflow-y-auto flex ${
+                className={`flex-1 rounded-lg bg-zinc-50/50 border border-zinc-200 p-2 md:p-4 overflow-y-auto flex ${
                   pendingItems.length === 0
                     ? "items-center justify-center"
                     : "flex-col items-start gap-2"
@@ -168,14 +215,22 @@ const InventoryModalContent = ({
                         )?.quantity ?? 0
                       }
                       manageMode={manageMode}
+                      onDeleteItem={onDeleteItem}
                     />
                   ))
                 )}
               </div>
             </section>
 
-            <section className="flex-1 flex flex-col min-h-0">
-              <h3 className="text-body font-semibold mb-2">In Inventory</h3>
+            {/* Hide In Inventory on mobile when Pending is selected */}
+            <section
+              className={`flex-1 flex flex-col min-h-0 ${
+                activeMobileColumn === "in_inventory" ? "" : "hidden"
+              } md:flex`}
+            >
+              <h3 className="hidden md:block text-body font-semibold mb-2">
+                In Inventory
+              </h3>
               <div
                 ref={inventoryRef}
                 className={`flex-1 rounded-r-lg md:rounded-lg bg-zinc-50/50 border border-l-0 md:border-l border-zinc-200 p-2 md:p-4 overflow-y-auto flex ${
@@ -200,6 +255,7 @@ const InventoryModalContent = ({
                         )?.quantity ?? 0
                       }
                       manageMode={manageMode}
+                      onDeleteItem={onDeleteItem}
                     />
                   ))
                 )}

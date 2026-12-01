@@ -33,6 +33,14 @@ const EventInventoryModal = ({
     getInventoryColumns(eventInventory),
   );
 
+  const handleDeletedItem = (itemId: number) => {
+    setColumns((prev) => ({
+      ...prev,
+      pending: prev.pending.filter((id) => id !== itemId),
+      in_inventory: prev.in_inventory.filter((id) => id !== itemId),
+    }));
+  };
+
   return (
     <DragDropProvider
       onDragOver={(event) => {
@@ -91,6 +99,7 @@ const EventInventoryModal = ({
         inventoryIds={columns.in_inventory}
         eventId={eventId}
         eventInventory={eventInventory}
+        onDeleteItem={handleDeletedItem}
       />
 
       {isLoading && <Spinner />}

@@ -1,10 +1,10 @@
 "use client";
 
-import { Grip, Minus, Plus, Trash2, X } from "lucide-react";
+import { Grip, Minus, Plus } from "lucide-react";
 import { useSortable } from "@dnd-kit/react/sortable";
 import { InventoryCatalogueItem } from "../lib/types";
-import { useCallback, useState } from "react";
-import useClickOutside from "../hooks/useClickOutside";
+import { useState } from "react";
+
 import {
   deleteInventoryItemAction,
   updateQuantityAction,
@@ -18,6 +18,7 @@ interface SortableInventoryItemProps {
   eventId: number;
   quantity: number;
   manageMode: boolean;
+  onDeleteItem: (itemId: number) => void;
 }
 
 const SortableInventoryItem = ({
@@ -27,6 +28,7 @@ const SortableInventoryItem = ({
   eventId,
   quantity,
   manageMode,
+  onDeleteItem,
 }: SortableInventoryItemProps) => {
   const { ref } = useSortable({ id: item.id, index, group: column });
 
@@ -44,17 +46,15 @@ const SortableInventoryItem = ({
   };
 
   return (
-    <article className="relative">
-      <div
+    <div className="relative w-full">
+      <article
         ref={ref}
-        className="card shrink-0 md:shrink md:self-start text-violet-700 text-xs font-medium p-4! md:p-6! flex items-center gap-2 w-full cursor-pointer transition-colors hover:bg-violet-620"
+        className="card shrink-0 md:shrink md:self-start text-violet-700 text-xs font-medium p-4! md:p-6! flex items-center gap-2 cursor-pointer transition-colors hover:bg-violet-620"
       >
         <Grip size={18} className="shrink-0" />
-
         <p className="text-body">{item.name}</p>
-
         <div
-          className={`hidden md:flex items-center gap-2 ml-auto shrink-0 ${
+          className={`flex items-center gap-2 ml-auto shrink-0 ${
             manageMode ? "opacity-30" : ""
           }`}
         >
@@ -89,17 +89,20 @@ const SortableInventoryItem = ({
             <Plus size={16} />
           </button>
         </div>
-      </div>
+      </article>
       <div className="absolute right-2 top-2">
         {manageMode && (
           <DeleteButton
-            onDelete={() => deleteInventoryItemAction(eventId, item.id)}
+            onDelete={async () => {
+              await deleteInventoryItemAction(eventId, item.id);
+              onDeleteItem(item.id);
+            }}
             title={`Remove ${item.name}`}
             message={`Are you sure you want to remove ${item.name} from your inventory? This cannot be undone.`}
           />
         )}
       </div>
-    </article>
+    </div>
   );
 };
 

@@ -167,6 +167,44 @@ Icon buttons always: `flex items-center gap-2`
 
 ---
 
+### Segmented Tabs
+
+A connected button group used to switch between views or sections, such as Pending and In Inventory. Suitable for mobile navigation.
+
+```jsx
+<div className="md:hidden flex rounded-md overflow-hidden border border-zinc-200">
+  <button
+    type="button"
+    onClick={() => setActiveMobileColumn("pending")}
+    aria-pressed={activeMobileColumn === "pending"}
+    className={`flex-1 px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
+      activeMobileColumn === "pending"
+        ? "bg-violet-600 text-white"
+        : "text-zinc-600 hover:bg-zinc-50"
+    }`}
+  >
+    Pending
+    <span className="ml-1 opacity-80">({pendingItems.length})</span>
+  </button>
+
+  <button
+    type="button"
+    onClick={() => setActiveMobileColumn("in_inventory")}
+    aria-pressed={activeMobileColumn === "in_inventory"}
+    className={`flex-1 px-3 py-2 text-xs font-medium transition-colors cursor-pointer border-l border-zinc-200 ${
+      activeMobileColumn === "in_inventory"
+        ? "bg-violet-600 text-white"
+        : "text-zinc-600 hover:bg-zinc-50"
+    }`}
+  >
+    In Inventory
+    <span className="ml-1 opacity-80">({inventoryItems.length})</span>
+  </button>
+</div>
+```
+
+---
+
 ## Fetch
 
 Always use a leading slash:
