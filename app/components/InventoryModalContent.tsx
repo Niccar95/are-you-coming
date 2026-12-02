@@ -11,7 +11,7 @@ import {
 import { useDroppable } from "@dnd-kit/react";
 import DraggableInventoryList from "./DraggableInventoryList";
 import SortableInventoryItem from "./SortableInventoryItem";
-import { Check, Settings2 } from "lucide-react";
+import { ArrowDownToLine, Check, Settings2 } from "lucide-react";
 
 interface InventoryProps {
   onClose: () => void;
@@ -46,7 +46,6 @@ const InventoryModalContent = ({
   const [selectedCategory, setSelectedCategory] =
     useState<InventoryCategory | null>(null);
 
-  // NEW: Track which column is active on mobile
   const [activeMobileColumn, setActiveMobileColumn] = useState<
     "pending" | "in_inventory"
   >("pending");
@@ -77,6 +76,9 @@ const InventoryModalContent = ({
   const { ref: inventoryRef } = useDroppable({
     id: "in_inventory",
   });
+
+  const pendingActive = activeMobileColumn === "pending";
+  const inventoryActive = activeMobileColumn === "in_inventory";
 
   return (
     <div className="modal-overlay">
@@ -147,14 +149,14 @@ const InventoryModalContent = ({
               </div>
             </section>
 
-            {/* Mobile tabs */}
+            {/* Mobile tabs: choose which column is expanded */}
             <div className="md:hidden flex rounded-md overflow-hidden border border-zinc-200">
               <button
                 type="button"
                 onClick={() => setActiveMobileColumn("pending")}
-                aria-pressed={activeMobileColumn === "pending"}
+                aria-pressed={pendingActive}
                 className={`flex-1 px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
-                  activeMobileColumn === "pending"
+                  pendingActive
                     ? "bg-violet-600 text-white"
                     : "text-zinc-600 hover:bg-zinc-50"
                 }`}
@@ -166,9 +168,9 @@ const InventoryModalContent = ({
               <button
                 type="button"
                 onClick={() => setActiveMobileColumn("in_inventory")}
-                aria-pressed={activeMobileColumn === "in_inventory"}
+                aria-pressed={inventoryActive}
                 className={`flex-1 px-3 py-2 text-xs font-medium transition-colors cursor-pointer border-l border-zinc-200 ${
-                  activeMobileColumn === "in_inventory"
+                  inventoryActive
                     ? "bg-violet-600 text-white"
                     : "text-zinc-600 hover:bg-zinc-50"
                 }`}
@@ -181,84 +183,123 @@ const InventoryModalContent = ({
             </div>
           </div>
 
-          <div className="flex-1 flex flex-col md:flex-row gap-0 md:gap-6 min-h-0">
-            {/* Hide Pending on mobile when In Inventory is selected */}
+          {/* Columns: stacked on mobile (active expanded, other collapsed), side by side on desktop */}
+          <div className="flex-1 flex flex-col md:flex-row gap-2 md:gap-6 min-h-0">
+            {/* Pending */}
             <section
-              className={`flex-1 flex flex-col min-h-0 ${
-                activeMobileColumn === "pending" ? "" : "hidden"
-              } md:flex`}
+              className={`flex flex-col min-h-0 transition-[flex-grow,flex-basis] duration-300 ease-in-out motion-reduce:transition-none md:flex-1 ${
+                pendingActive ? "flex-[1_1_0%]" : "flex-[0_0_3.5rem]"
+              }`}
             >
               <h3 className="hidden md:block text-body font-semibold mb-2">
                 Pending
               </h3>
               <div
                 ref={pendingRef}
-                className={`flex-1 rounded-lg bg-zinc-50/50 border border-zinc-200 p-2 md:p-4 overflow-y-auto flex ${
+                className={`flex-1 min-h-0 rounded-lg bg-zinc-50/50 border border-zinc-200 p-2 md:p-4 md:overflow-y-auto flex ${
+                  pendingActive
+                    ? "overflow-y-auto"
+                    : "overflow-hidden max-md:items-center max-md:justify-center"
+                } ${
                   pendingItems.length === 0
                     ? "items-center justify-center"
                     : "flex-col items-start gap-2"
                 }`}
               >
-                {pendingItems.length === 0 ? (
-                  <p className="text-meta text-center">No pending items</p>
-                ) : (
-                  pendingItems.map((item, index) => (
-                    <SortableInventoryItem
-                      key={item.id}
-                      item={item}
-                      index={index}
-                      column="pending"
-                      eventId={eventId}
-                      quantity={
-                        eventInventory.find(
-                          (row) => row.inventoryItemId === item.id,
-                        )?.quantity ?? 0
-                      }
-                      manageMode={manageMode}
-                      onDeleteItem={onDeleteItem}
-                    />
-                  ))
+                {!pendingActive && (
+                  <p className="md:hidden text-meta flex items-center justify-center gap-2">
+                    <ArrowDownToLine size={16} />
+                    Drop item here
+                    <span className="rounded-full bg-zinc-200 px-2 py-0.5 text-xs font-medium text-zinc-700">
+                      {pendingItems.length}
+                    </span>
+                  </p>
                 )}
+                <div
+                  className={pendingActive ? "contents" : "hidden md:contents"}
+                >
+                  {pendingItems.length === 0 ? (
+                    <p className="text-meta text-center">No pending items</p>
+                  ) : (
+                    pendingItems.map((item, index) => (
+                      <SortableInventoryItem
+                        key={item.id}
+                        item={item}
+                        index={index}
+                        column="pending"
+                        eventId={eventId}
+                        quantity={
+                          eventInventory.find(
+                            (row) => row.inventoryItemId === item.id,
+                          )?.quantity ?? 0
+                        }
+                        manageMode={manageMode}
+                        onDeleteItem={onDeleteItem}
+                      />
+                    ))
+                  )}
+                </div>
               </div>
             </section>
 
-            {/* Hide In Inventory on mobile when Pending is selected */}
+            {/* In Inventory */}
             <section
-              className={`flex-1 flex flex-col min-h-0 ${
-                activeMobileColumn === "in_inventory" ? "" : "hidden"
-              } md:flex`}
+              className={`flex flex-col min-h-0 transition-[flex-grow,flex-basis] duration-300 ease-in-out motion-reduce:transition-none md:flex-1 ${
+                inventoryActive ? "flex-[1_1_0%]" : "flex-[0_0_3.5rem]"
+              }`}
             >
               <h3 className="hidden md:block text-body font-semibold mb-2">
                 In Inventory
               </h3>
               <div
                 ref={inventoryRef}
-                className={`flex-1 rounded-r-lg md:rounded-lg bg-zinc-50/50 border border-l-0 md:border-l border-zinc-200 p-2 md:p-4 overflow-y-auto flex ${
+                className={`flex-1 min-h-0 rounded-lg bg-zinc-50/50 border border-zinc-200 p-2 md:p-4 md:overflow-y-auto flex ${
+                  inventoryActive
+                    ? "overflow-y-auto"
+                    : "overflow-hidden max-md:items-center max-md:justify-center"
+                } ${
                   inventoryItems.length === 0
                     ? "items-center justify-center"
                     : "flex-col items-start gap-2"
                 }`}
               >
-                {inventoryItems.length === 0 ? (
-                  <p className="text-meta text-center">No items in inventory</p>
-                ) : (
-                  inventoryItems.map((item, index) => (
-                    <SortableInventoryItem
-                      key={item.id}
-                      item={item}
-                      index={index}
-                      column="in_inventory"
-                      eventId={eventId}
-                      quantity={
-                        eventInventory.find(
-                          (row) => row.inventoryItemId === item.id,
-                        )?.quantity ?? 0
-                      }
-                      manageMode={manageMode}
-                      onDeleteItem={onDeleteItem}
-                    />
-                  ))
+                {!inventoryActive && (
+                  <p className="md:hidden text-meta flex items-center justify-center gap-2">
+                    <ArrowDownToLine size={16} />
+                    Drop item here
+                    <span className="rounded-full bg-zinc-200 px-2 py-0.5 text-xs font-medium text-zinc-700">
+                      {inventoryItems.length}
+                    </span>
+                  </p>
                 )}
+                <div
+                  className={
+                    inventoryActive ? "contents" : "hidden md:contents"
+                  }
+                >
+                  {inventoryItems.length === 0 ? (
+                    <p className="text-meta text-center">
+                      No items in inventory
+                    </p>
+                  ) : (
+                    inventoryItems.map((item, index) => (
+                      <SortableInventoryItem
+                        key={item.id}
+                        item={item}
+                        index={index}
+                        column="in_inventory"
+                        eventId={eventId}
+                        quantity={
+                          eventInventory.find(
+                            (row) => row.inventoryItemId === item.id,
+                          )?.quantity ?? 0
+                        }
+                        manageMode={manageMode}
+                        onDeleteItem={onDeleteItem}
+                      />
+                    ))
+                  )}
+                </div>
               </div>
             </section>
           </div>
