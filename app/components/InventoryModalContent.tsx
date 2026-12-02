@@ -69,13 +69,14 @@ const InventoryModalContent = ({
     .map((id) => inventoryCatalogue.find((item) => item.id === id))
     .filter((item) => item !== undefined);
 
-  const { ref: pendingRef } = useDroppable({
+  const { ref: pendingRef, isDropTarget: isPendingDropTarget } = useDroppable({
     id: "pending",
   });
 
-  const { ref: inventoryRef } = useDroppable({
-    id: "in_inventory",
-  });
+  const { ref: inventoryRef, isDropTarget: isInventoryDropTarget } =
+    useDroppable({
+      id: "in_inventory",
+    });
 
   const pendingActive = activeMobileColumn === "pending";
   const inventoryActive = activeMobileColumn === "in_inventory";
@@ -149,7 +150,6 @@ const InventoryModalContent = ({
               </div>
             </section>
 
-            {/* Mobile tabs: choose which column is expanded */}
             <div className="md:hidden flex rounded-md overflow-hidden border border-zinc-200">
               <button
                 type="button"
@@ -183,9 +183,9 @@ const InventoryModalContent = ({
             </div>
           </div>
 
-          {/* Columns: stacked on mobile (active expanded, other collapsed), side by side on desktop */}
-          <div className="flex-1 flex flex-col md:flex-row gap-2 md:gap-6 min-h-0">
-            {/* Pending */}
+          <div
+            className={`flex-1 flex ${inventoryActive ? "flex-col-reverse" : "flex-col"} md:flex-row gap-2 md:gap-6 min-h-0`}
+          >
             <section
               className={`flex flex-col min-h-0 transition-[flex-grow,flex-basis] duration-300 ease-in-out motion-reduce:transition-none md:flex-1 ${
                 pendingActive ? "flex-[1_1_0%]" : "flex-[0_0_3.5rem]"
@@ -196,7 +196,11 @@ const InventoryModalContent = ({
               </h3>
               <div
                 ref={pendingRef}
-                className={`flex-1 min-h-0 rounded-lg bg-zinc-50/50 border border-zinc-200 p-2 md:p-4 md:overflow-y-auto flex ${
+                className={`flex-1 min-h-0 rounded-lg border p-2 md:p-4 md:overflow-y-auto flex ${
+                  isPendingDropTarget
+                    ? "bg-violet-100 border-violet-500"
+                    : "bg-zinc-50/50 border-zinc-200"
+                } ${
                   pendingActive
                     ? "overflow-y-auto"
                     : "overflow-hidden max-md:items-center max-md:justify-center"
@@ -242,7 +246,6 @@ const InventoryModalContent = ({
               </div>
             </section>
 
-            {/* In Inventory */}
             <section
               className={`flex flex-col min-h-0 transition-[flex-grow,flex-basis] duration-300 ease-in-out motion-reduce:transition-none md:flex-1 ${
                 inventoryActive ? "flex-[1_1_0%]" : "flex-[0_0_3.5rem]"
@@ -253,7 +256,11 @@ const InventoryModalContent = ({
               </h3>
               <div
                 ref={inventoryRef}
-                className={`flex-1 min-h-0 rounded-lg bg-zinc-50/50 border border-zinc-200 p-2 md:p-4 md:overflow-y-auto flex ${
+                className={`flex-1 min-h-0 rounded-lg border p-2 md:p-4 md:overflow-y-auto flex ${
+                  isInventoryDropTarget
+                    ? "bg-violet-100 border-violet-500"
+                    : "bg-zinc-50/50 border-zinc-200"
+                } ${
                   inventoryActive
                     ? "overflow-y-auto"
                     : "overflow-hidden max-md:items-center max-md:justify-center"

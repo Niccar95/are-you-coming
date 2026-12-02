@@ -12,8 +12,11 @@ export const inventoryItems: Omit<InventoryCatalogueItem, "id">[] = [
   { name: "Candy", emoji: "🍬", category: "Food" },
   { name: "Fruit", emoji: "🍉", category: "Food" },
   { name: "Cake", emoji: "🎂", category: "Food" },
-  { name: "Dessert", emoji: "🧁", category: "Food" },
-  { name: "Vegetarian food", emoji: "🥦", category: "Food" },
+  { name: "Ice Cream", emoji: "🍦", category: "Food" },
+  { name: "Tacos", emoji: "🌮", category: "Food" },
+  { name: "Nachos", emoji: "🧀", category: "Food" },
+  { name: "Cheese & Crackers", emoji: "🧀", category: "Food" },
+  { name: "Dips & Sauces", emoji: "🥣", category: "Food" },
 
   // Drinks
   { name: "Water", emoji: "💧", category: "Drinks" },
@@ -22,6 +25,8 @@ export const inventoryItems: Omit<InventoryCatalogueItem, "id">[] = [
   { name: "Coffee", emoji: "☕", category: "Drinks" },
   { name: "Tea", emoji: "🍵", category: "Drinks" },
   { name: "Ice", emoji: "🧊", category: "Drinks" },
+  { name: "Beer", emoji: "🍺", category: "Drinks" },
+  { name: "Wine", emoji: "🍷", category: "Drinks" },
 
   // Decorations
   { name: "Balloons", emoji: "🎈", category: "Decorations" },
