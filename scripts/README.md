@@ -4,7 +4,9 @@
 
 The inventory catalog is shared across all events and stored in the `inventory_items` table.
 
-The catalog is defined in `app/data/inventory.ts` and inserted into the database using `seedInventory()` in `app/services/inventoryService.ts`.
+The catalog is defined in `app/data/inventory.ts`. The application-level seeding function is `seedInventory()` in `app/services/inventoryService.ts`.
+
+A standalone script in `scripts/seed-inventory.ts` seeds the catalog directly into the database without importing the authentication-dependent inventory service.
 
 ### How to seed
 
@@ -16,37 +18,23 @@ npx tsx scripts/seed-inventory.ts
 
 ### Environment Variables
 
-The standalone seed script must load environment variables from `.env.local` before importing the inventory service.
+The standalone seed script loads environment variables from `.env.local` using `loadEnvConfig()`.
 
-The inventory service imports `db.ts`, which initializes the PostgreSQL connection pool using `DATABASE_URL`.
+The PostgreSQL connection pool in `app/lib/db.ts` uses `DATABASE_URL` to connect to the database.
 
-Static imports are evaluated before the rest of the script executes. Therefore, importing the inventory service before calling `loadEnvConfig()` can initialize the database pool before the environment variables are available.
+**Important:** Load environment variables before initializing the database connection pool. Because static imports are evaluated before the script executes, the pool must be dynamically imported after `loadEnvConfig()` has run.
 
-Use `loadEnvConfig()` first, then dynamically import the service:
+The seed script follows this order:
 
-```ts
-import { loadEnvConfig } from "@next/env";
-
-loadEnvConfig(process.cwd());
-
-const seed = async () => {
-  try {
-    const { seedInventory } = await import("@/app/services/inventoryService");
-
-    await seedInventory();
-    console.log("Inventory catalog seeded successfully");
-  } catch (error) {
-    console.error("Failed to seed inventory:", error);
-    process.exitCode = 1;
-  }
-};
-
-seed();
-```
+1. Load environment variables from `.env.local`.
+2. Import the inventory catalog.
+3. Dynamically import the database connection pool.
+4. Insert the catalog items.
+5. Close the database connection pool.
 
 ### When to run
 
 - After applying the inventory database migration.
 - Whenever new catalog items are added.
 
-The seed operation uses `ON CONFLICT DO NOTHING` to avoid inserting duplicate item names.
+The seed operation uses `ON CONFLICT (name) DO NOTHING` to prevent duplicate catalog entries. Existing items are left unchanged.
