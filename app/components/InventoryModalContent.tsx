@@ -141,7 +141,7 @@ const InventoryModalContent = ({
 
             <section className="flex flex-col min-h-0 md:flex-1">
               <div
-                className={`shrink-0 flex flex-row gap-2 overflow-x-auto overflow-y-hidden md:h-auto md:flex-1 md:min-h-0 md:overflow-x-hidden md:overflow-y-auto md:flex-wrap rounded-lg bg-zinc-50/50 border border-zinc-100 p-2 md:p-4 ${!selectedCategory ? "md:place-content-center" : "md:content-start"}`}
+                className={`shrink-0 flex flex-row gap-2 overflow-x-auto overflow-y-hidden h-17.5 md:h-auto md:flex-1 md:min-h-0 md:overflow-x-hidden md:overflow-y-auto md:flex-wrap rounded-lg bg-zinc-50/50 border border-zinc-100 p-2 md:p-4 ${!selectedCategory ? "justify-center items-center md:place-content-center" : "md:content-start"}}`}
               >
                 <DraggableInventoryList
                   selectedCategory={selectedCategory}

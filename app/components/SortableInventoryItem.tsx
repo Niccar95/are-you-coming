@@ -69,6 +69,7 @@ const SortableInventoryItem = ({
           </button>
 
           <input
+            id={`quantity-${item.id}`}
             type="number"
             min={0}
             value={itemQuantity}
@@ -76,7 +77,7 @@ const SortableInventoryItem = ({
             onChange={(e) => setItemQuantity(Number(e.target.value))}
             onBlur={() => changeQuantity(itemQuantity)}
             aria-label={`Amount of ${item.name}`}
-            className="form-input w-16 text-center"
+            className="form-input px-2! w-10 md:w-14 text-center"
           />
 
           <button
