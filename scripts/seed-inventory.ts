@@ -10,10 +10,10 @@ async function seed() {
   try {
     for (const item of inventoryItems) {
       await pool.query(
-        `INSERT INTO inventory_items (name, emoji, category)
-         VALUES ($1, $2, $3)
+        `INSERT INTO inventory_items (name, emoji, category, image)
+         VALUES ($1, $2, $3, $4)
          ON CONFLICT (name) DO NOTHING`,
-        [item.name, item.emoji, item.category],
+        [item.name, item.emoji, item.category, item.image],
       );
     }
 

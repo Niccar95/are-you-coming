@@ -11,10 +11,10 @@ import {
 export const seedInventory = async (): Promise<void> => {
   for (const item of inventoryItems) {
     await pool.query(
-      `INSERT INTO inventory_items (name, emoji, category)
-       VALUES ($1, $2, $3)
+      `INSERT INTO inventory_items (name, emoji, category, image)
+       VALUES ($1, $2, $3, $4)
        ON CONFLICT DO NOTHING`,
-      [item.name, item.emoji, item.category],
+      [item.name, item.emoji, item.category, item.image],
     );
   }
 };
@@ -68,7 +68,15 @@ export const getInventoryCatalogue = async (): Promise<
       name: string;
       emoji: string;
       category: InventoryCategory;
-    }) => new CatalogueItemClass(item.id, item.name, item.emoji, item.category),
+      image: string;
+    }) =>
+      new CatalogueItemClass(
+        item.id,
+        item.name,
+        item.emoji,
+        item.category,
+        item.image,
+      ),
   );
 };
 

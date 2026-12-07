@@ -5,17 +5,20 @@ export class CatalogueItemClass {
   name: string;
   emoji: string;
   category: InventoryCategory;
+  image: string;
 
   constructor(
     id: number,
     name: string,
     emoji: string,
     category: InventoryCategory,
+    image: string,
   ) {
     this.id = id;
     this.name = name;
     this.emoji = emoji;
     this.category = category;
+    this.image = image;
   }
 
   toJSON() {
@@ -24,6 +27,7 @@ export class CatalogueItemClass {
       name: this.name,
       emoji: this.emoji,
       category: this.category,
+      image: this.image,
     };
   }
 }

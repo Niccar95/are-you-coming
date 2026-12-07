@@ -46,6 +46,7 @@ export type InventoryCatalogueItem = {
   name: string;
   emoji: string;
   category: InventoryCategory;
+  image: string;
 };
 
 export type EventInventoryItem = {
