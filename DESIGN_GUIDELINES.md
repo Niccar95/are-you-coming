@@ -40,12 +40,14 @@ Text truncation: `truncate` (single line), `line-clamp-1` / `line-clamp-2` (mult
 
 ## Buttons
 
-| Class                 | Usage                              |
-| --------------------- | ---------------------------------- |
-| `.btn-primary`        | Main actions (Save, Submit)        |
-| `.btn-secondary`      | Cancel, neutral actions            |
-| `.btn-danger`         | Destructive actions (Delete)       |
-| `.btn-outline-violet` | Tertiary actions (Manage, filters) |
+| Class                 | Usage                                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| `.btn-primary`        | Commit Actions: Submit, Save, Confirm, Active Tab                                                   |
+| `.btn-secondary`      | Neutral / alternative actions: Cancel, Close, Action menu buttons (smaller buttons), Inactive Tab   |
+| `.btn-danger`         | Destructive actions: Delete                                                                         |
+| `.btn-outline-violet` | Supporting / interactive actions: Add event, Manage, Share, open modal, toggle, quantities, filters |
+
+**Note:** Opening a modal does not automatically make an action primary. Add Event initiates a workflow, while Submit commits it.
 
 Size overrides use `!` suffix: `py-1! px-1.5! md:py-1.5! md:px-2.5!`
 

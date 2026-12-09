@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { EventType } from "../lib/types";
 import EventCard from "./EventCard";
 import EventActions from "./EventActions";
 import { Settings2, Check } from "lucide-react";
 import { formatDateForInput } from "../utils/dateTimeFormatters";
+import SortControls from "./SortControls";
 
 interface UpcomingEventsProps {
   events: EventType[];
@@ -22,14 +23,23 @@ const UpcomingEvents = ({ events }: UpcomingEventsProps) => {
     return <p className="text-meta">No upcoming events to show.</p>;
 
   return (
-    <div className="flex flex-col gap-6">
-      <button
-        onClick={toggleManageMode}
-        className="btn-outline-violet self-start flex items-center gap-2"
-      >
-        {manageMode ? <Check size={16} /> : <Settings2 size={16} />}
-        {manageMode ? "Done" : "Manage Events"}
-      </button>
+    <>
+      <h1 className="text-title">Upcoming Events</h1>
+      <div className="flex items-center gap-3">
+        <Suspense>
+          <SortControls section="upcoming" />
+        </Suspense>
+        <button
+          type="button"
+          onClick={toggleManageMode}
+          aria-label={manageMode ? "Finish managing events" : "Manage events"}
+          aria-pressed={manageMode}
+          title={manageMode ? "Done managing events" : "Manage events"}
+          className="btn-outline-violet flex items-center gap-2 shrink-0"
+        >
+          {manageMode ? <Check size={16} /> : <Settings2 size={16} />}
+        </button>
+      </div>
       <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 list-none">
         {events.map((event) => (
           <li key={event.id} className="relative">
@@ -60,7 +70,7 @@ const UpcomingEvents = ({ events }: UpcomingEventsProps) => {
           </li>
         ))}
       </ul>
-    </div>
+    </>
   );
 };
 

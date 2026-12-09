@@ -31,18 +31,10 @@ const EventsPage = async ({
   return (
     <div className="flex flex-col gap-12 max-w-3xl mx-auto">
       <section className="flex flex-col gap-6">
-        <h1 className="text-title">Upcoming Events</h1>
-        <Suspense>
-          <SortControls section="upcoming" />
-        </Suspense>
         <UpcomingEvents events={upcomingEvents} />
       </section>
 
       <section className="flex flex-col gap-6">
-        <h1 className="text-title">Past Events</h1>
-        <Suspense>
-          <SortControls section="past" />
-        </Suspense>
         <PastEvents events={pastEvents} />
       </section>
     </div>

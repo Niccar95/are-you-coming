@@ -26,7 +26,7 @@ const SortControls = ({ section }: { section: "upcoming" | "past" }) => {
         <div className="flex rounded-md overflow-hidden border border-zinc-200">
           <button
             onClick={() => updateSort("sortUpcomingEvent", "asc")}
-            className={`px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            className={`px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
               upcomingSort === "asc"
                 ? "bg-violet-600 text-white"
                 : "text-zinc-600 hover:bg-zinc-50"
@@ -36,7 +36,7 @@ const SortControls = ({ section }: { section: "upcoming" | "past" }) => {
           </button>
           <button
             onClick={() => updateSort("sortUpcomingEvent", "desc")}
-            className={`px-3 py-1.5 text-xs font-medium border-l border-zinc-200 transition-colors cursor-pointer ${
+            className={`px-3 py-2 text-xs font-medium border-l border-zinc-200 transition-colors cursor-pointer ${
               upcomingSort === "desc"
                 ? "bg-violet-600 text-white"
                 : "text-zinc-600 hover:bg-zinc-50"
@@ -50,17 +50,17 @@ const SortControls = ({ section }: { section: "upcoming" | "past" }) => {
         <div className="flex rounded-md overflow-hidden border border-zinc-200">
           <button
             onClick={() => updateSort("sortPastEvent", "desc")}
-            className={`px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            className={`px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
               pastSort === "desc"
                 ? "bg-violet-600 text-white"
                 : "text-zinc-600 hover:bg-zinc-50"
             }`}
           >
-            Most recent
+            Most recent first
           </button>
           <button
             onClick={() => updateSort("sortPastEvent", "asc")}
-            className={`px-3 py-1.5 text-xs font-medium border-l border-zinc-200 transition-colors cursor-pointer ${
+            className={`px-3 py-2 text-xs font-medium border-l border-zinc-200 transition-colors cursor-pointer ${
               pastSort === "asc"
                 ? "bg-violet-600 text-white"
                 : "text-zinc-600 hover:bg-zinc-50"

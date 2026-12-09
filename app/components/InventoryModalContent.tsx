@@ -87,10 +87,10 @@ const InventoryModalContent = ({
         ref={modalRef}
         className="card modal md:max-w-[90%]! h-full flex flex-col"
       >
-        <div className="flex flex-col items-start gap-4 md:flex-row md:items-center justify-between mb-4">
+        <div className="flex gap-4 justify-between mb-4">
           <h2 className="text-title">Inventory Manager</h2>
 
-          <button
+          {/* <button
             type="button"
             onClick={toggleManageMode}
             aria-pressed={manageMode}
@@ -98,6 +98,19 @@ const InventoryModalContent = ({
           >
             {manageMode ? <Check size={16} /> : <Settings2 size={16} />}
             {manageMode ? "Done" : "Manage Inventory"}
+          </button> */}
+
+          <button
+            type="button"
+            onClick={toggleManageMode}
+            aria-label={
+              manageMode ? "Finish managing inventory" : "Manage inventory"
+            }
+            aria-pressed={manageMode}
+            title={manageMode ? "Done managing inventory" : "Manage inventory"}
+            className="btn-outline-violet flex items-center gap-2"
+          >
+            {manageMode ? <Check size={16} /> : <Settings2 size={16} />}
           </button>
         </div>
 
