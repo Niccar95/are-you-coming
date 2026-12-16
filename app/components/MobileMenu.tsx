@@ -2,7 +2,15 @@
 
 import { useCallback, useState } from "react";
 import Link from "next/link";
-import { Menu, X, LayoutDashboard, CalendarDays, Ticket, LogOut } from "lucide-react";
+import {
+  Menu,
+  X,
+  LayoutDashboard,
+  CalendarDays,
+  Ticket,
+  LogOut,
+  ClipboardList,
+} from "lucide-react";
 import useClickOutside from "../hooks/useClickOutside";
 
 interface MobileMenuProps {
@@ -42,7 +50,7 @@ export default function MobileMenu({ name, signOutAction }: MobileMenuProps) {
           className="flex items-center gap-2 text-sm font-medium text-zinc-700 hover:text-violet-600 hover:bg-violet-50 px-3 py-2 rounded-md transition-colors"
         >
           <Ticket size={16} />
-          Events
+          Manage Events
         </Link>
         <Link
           href="/calendar"
@@ -52,12 +60,17 @@ export default function MobileMenu({ name, signOutAction }: MobileMenuProps) {
           <CalendarDays size={16} />
           Calendar
         </Link>
+
+        <Link
+          href="/inventories"
+          className="flex items-center gap-2 text-sm font-medium text-zinc-700 hover:text-violet-600 hover:bg-violet-50 px-3 py-2 rounded-md transition-colors"
+        >
+          <ClipboardList size={16} /> Manage Inventories
+        </Link>
+
         <div className="mt-auto border-t border-zinc-200 pt-4">
           <form action={signOutAction}>
-            <button
-              type="submit"
-              className="btn-danger w-full"
-            >
+            <button type="submit" className="btn-danger w-full">
               <LogOut size={14} />
               Sign out
             </button>

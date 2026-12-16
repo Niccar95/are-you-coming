@@ -12,6 +12,7 @@ import {
   Globe,
   Code,
   Briefcase,
+  ClipboardList,
 } from "lucide-react";
 import { auth } from "@/auth";
 
@@ -32,6 +33,8 @@ const RootLayout = async ({
   children: React.ReactNode;
 }>) => {
   const session = await auth();
+
+  if (!session) return null;
 
   return (
     <html lang="en" className={plusJakarta.variable}>
@@ -77,7 +80,7 @@ const RootLayout = async ({
                         href="/events"
                         className="flex items-center gap-2 text-sm text-zinc-500 hover:text-violet-600 transition-colors"
                       >
-                        <CalendarDays size={14} /> Events
+                        <CalendarDays size={14} /> Manage Events
                       </Link>
                     </li>
                     <li>
@@ -86,6 +89,14 @@ const RootLayout = async ({
                         className="flex items-center gap-2 text-sm text-zinc-500 hover:text-violet-600 transition-colors"
                       >
                         <Calendar size={14} /> Calendar
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/inventories"
+                        className="flex items-center gap-2 text-sm text-zinc-500 hover:text-violet-600 transition-colors"
+                      >
+                        <ClipboardList size={14} /> Manage Inventories
                       </Link>
                     </li>
                   </ul>

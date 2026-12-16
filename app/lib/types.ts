@@ -41,6 +41,12 @@ export type ResponseLogType = {
 
 export type InventoryCategory = "Food" | "Drinks" | "Decorations" | "Equipment";
 
+export type EventInventory = {
+  eventId: number;
+  eventName: string;
+  inventory: EventInventoryItem[];
+};
+
 export type InventoryCatalogueItem = {
   id: number;
   name: string;

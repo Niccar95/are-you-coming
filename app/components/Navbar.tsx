@@ -1,6 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, Ticket, LayoutDashboard, LogOut } from "lucide-react";
+import {
+  CalendarDays,
+  Ticket,
+  LayoutDashboard,
+  LogOut,
+  ClipboardList,
+} from "lucide-react";
 
 import { auth, signOut } from "@/auth";
 import MobileMenu from "./MobileMenu";
@@ -37,7 +43,10 @@ const Navbar = async () => {
       {/* Desktop: left sidebar */}
       <nav className="hidden md:flex fixed top-0 left-0 h-screen w-56 bg-white border-r border-zinc-200 flex-col justify-between p-4 z-50">
         <section className="flex flex-col gap-2">
-          <Link href="/dashboard" className="pb-4 mb-2 border-b border-zinc-200 block">
+          <Link
+            href="/dashboard"
+            className="pb-4 mb-2 border-b border-zinc-200 block"
+          >
             <Image
               src="/are-you-coming-logo-light-q.svg"
               alt="Are You Coming?"
@@ -67,7 +76,7 @@ const Navbar = async () => {
                 className="flex items-center gap-2 text-sm font-medium text-zinc-700 hover:text-violet-600 hover:bg-violet-50 px-3 py-2 rounded-md transition-colors"
               >
                 <Ticket size={16} />
-                Events
+                Manage Events
               </Link>
             </li>
             <li>
@@ -79,6 +88,14 @@ const Navbar = async () => {
                 Calendar
               </Link>
             </li>
+            <li>
+              <Link
+                href="/inventories"
+                className="flex items-center gap-2 text-sm font-medium text-zinc-700 hover:text-violet-600 hover:bg-violet-50 px-3 py-2 rounded-md transition-colors"
+              >
+                <ClipboardList size={16} /> Manage Inventories
+              </Link>
+            </li>
           </ul>
         </section>
         <section className="flex flex-col gap-2 border-t border-zinc-200 pt-4">
@@ -88,10 +105,7 @@ const Navbar = async () => {
               await signOut({ redirectTo: "/" });
             }}
           >
-            <button
-              type="submit"
-              className="btn-danger w-full"
-            >
+            <button type="submit" className="btn-danger w-full">
               <LogOut size={14} />
               Sign out
             </button>

@@ -1,6 +1,4 @@
 import { getEvents } from "../services/eventService";
-import SortControls from "../components/SortControls";
-import { Suspense } from "react";
 
 import {
   filterUpcomingEvents,

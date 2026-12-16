@@ -4,7 +4,7 @@ import { auth } from "@/auth";
 import { EventInventoryItemStatus } from "../lib/types";
 import {
   deleteInventoryItem,
-  getEventInventories,
+  getEventInventory,
   getInventoryCatalogue,
   saveEventInventoryOrder,
   updateInventoryItemQuantity,
@@ -30,7 +30,7 @@ export async function getInventoryData(eventId: number) {
   }
 
   const [inventory, catalogue] = await Promise.all([
-    getEventInventories(eventId),
+    getEventInventory(eventId),
     getInventoryCatalogue(),
   ]);
 

@@ -17,6 +17,11 @@ export const revalidate = 0;
 
 const DashboardPage = async () => {
   const session = await auth();
+
+  if (!session?.user) return null;
+
+  const userName = session.user.name;
+
   const events = await getEvents();
 
   const allEvents = toPlainObjects(events);
@@ -31,17 +36,15 @@ const DashboardPage = async () => {
     <div
       className={`max-w-3xl mx-auto flex flex-col gap-8 ${!session ? "pt-28" : ""}`}
     >
-      <p className="text-sm text-gray-600 self-center">
-        Welcome, {session?.user?.name}
-      </p>
+      <p className="text-sm text-gray-600 self-center">Welcome, {userName}</p>
 
       {totalCount === 0 && (
         <section className="flex flex-col items-center gap-3 text-center">
           <CalendarPlus size={40} className="text-violet-300" />
           <h2 className="text-subtitle">No events yet</h2>
           <p className="text-body">
-            Create your first event with the "New Event" button below, then
-            share the link with your guests.
+            Create your first event with the &quot;New Event&quot; button below,
+            then share the link with your guests.
           </p>
         </section>
       )}

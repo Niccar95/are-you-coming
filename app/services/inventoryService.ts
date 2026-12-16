@@ -1,10 +1,10 @@
-import { auth } from "@/auth";
 import { inventoryItems } from "../data/inventory";
 import pool from "../lib/db";
 
 import { EventInventoryItemStatus, InventoryCategory } from "../lib/types";
 import {
   CatalogueItemClass,
+  EventInventoryClass,
   InventoryItemClass,
 } from "../lib/models/Inventory";
 
@@ -19,22 +19,16 @@ export const seedInventory = async (): Promise<void> => {
   }
 };
 
-export const getEventInventories = async (
+export const getEventInventory = async (
   eventId: number,
 ): Promise<InventoryItemClass[]> => {
-  const session = await auth();
-  const userId = session?.user?.id;
-
-  if (!userId) return [];
-
   const { rows } = await pool.query(
     `SELECT event_inventory.*
      FROM event_inventory
      JOIN events ON event_inventory.event_id = events.id
      WHERE event_inventory.event_id = $1
-     AND events.user_id = $2
      ORDER BY event_inventory.position ASC, event_inventory.id ASC`,
-    [eventId, userId],
+    [eventId],
   );
 
   return rows.map(
@@ -51,6 +45,45 @@ export const getEventInventories = async (
         item.inventory_item_id,
         item.quantity,
         item.status,
+      ),
+  );
+};
+
+export const getAllEventInventories = async (
+  userId: string,
+): Promise<EventInventoryClass[]> => {
+  const { rows: events } = await pool.query(
+    `SELECT id, name FROM events
+     WHERE user_id = $1
+     ORDER BY id DESC`,
+    [userId],
+  );
+
+  const { rows: inventory } = await pool.query(
+    `SELECT event_inventory.*
+     FROM event_inventory
+     JOIN events ON event_inventory.event_id = events.id
+     WHERE events.user_id = $1`,
+    [userId],
+  );
+
+  return events.map(
+    (event) =>
+      new EventInventoryClass(
+        event.id,
+        event.name,
+        inventory
+          .filter((item) => item.event_id === event.id)
+          .map(
+            (item) =>
+              new InventoryItemClass(
+                item.id,
+                item.event_id,
+                item.inventory_item_id,
+                item.quantity,
+                item.status,
+              ),
+          ),
       ),
   );
 };

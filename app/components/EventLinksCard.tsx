@@ -26,7 +26,7 @@ const EventLinksCard = ({
 
   return (
     <>
-      <section className="card h-55 shrink-0 flex flex-col w-full md:flex-1 min-w-0">
+      <article className="card h-55 shrink-0 flex flex-col w-full md:flex-1 min-w-0">
         <h2 className="text-title mb-4">Active Event Links</h2>
 
         {upcomingCount === 0 ? (
@@ -68,7 +68,7 @@ const EventLinksCard = ({
         >
           View all →
         </button>
-      </section>
+      </article>
 
       {isOpen && (
         <div className="modal-overlay fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">

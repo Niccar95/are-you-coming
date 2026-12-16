@@ -67,3 +67,26 @@ export class InventoryItemClass {
     };
   }
 }
+export class EventInventoryClass {
+  eventId: number;
+  eventName: string;
+  inventory: InventoryItemClass[];
+
+  constructor(
+    eventId: number,
+    eventName: string,
+    inventory: InventoryItemClass[],
+  ) {
+    this.eventId = eventId;
+    this.eventName = eventName;
+    this.inventory = inventory;
+  }
+
+  toJSON() {
+    return {
+      eventId: this.eventId,
+      eventName: this.eventName,
+      inventory: this.inventory,
+    };
+  }
+}

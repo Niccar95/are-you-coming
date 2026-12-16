@@ -18,7 +18,7 @@ const RecentActivityCard = ({ responseLogs }: RecentActivityCardProps) => {
   const mostrecentResponseLog = responseLogs[0];
   return (
     <>
-      <section className="card h-55 shrink-0 flex flex-col w-full md:flex-1 min-w-0">
+      <article className="card h-55 shrink-0 flex flex-col w-full md:flex-1 min-w-0">
         <h2 className="text-title mb-4">Recent Activity</h2>
 
         {responseLogs.length === 0 ? (
@@ -64,7 +64,7 @@ const RecentActivityCard = ({ responseLogs }: RecentActivityCardProps) => {
         >
           View all →
         </button>
-      </section>
+      </article>
       {isOpen && (
         <div className="modal-overlay fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
           <div
