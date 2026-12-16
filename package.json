@@ -13,7 +13,7 @@
   "dependencies": {
     "@auth/pg-adapter": "^1.11.3",
     "@dnd-kit/helpers": "^0.5.3",
-    "@dnd-kit/react": "^0.5.3",
+    "@dnd-kit/react": "^0.5.4",
     "@emailjs/browser": "^5.0.3",
     "@emailjs/nodejs": "^5.0.2",
     "@google/genai": "^3.6.1",
