@@ -1,5 +1,8 @@
 import auth from "@/proxy";
-import { getAllEventInventories } from "../services/inventoryService";
+import {
+  getAllEventInventories,
+  getInventoryCatalogue,
+} from "../services/inventoryService";
 import { toPlainObjects } from "../utils/toPlainObject";
 import EventInventories from "../components/EventInventories";
 
@@ -8,16 +11,20 @@ const InventoriesPage = async () => {
 
   if (!session?.user?.id) return null;
 
-  const userId = session?.user?.id;
+  const eventInventories = toPlainObjects(
+    await getAllEventInventories(session.user.id),
+  );
 
-  const eventInventoriesData = await getAllEventInventories(userId);
-  const eventInventories = toPlainObjects(eventInventoriesData);
+  const inventoryCatalogue = toPlainObjects(await getInventoryCatalogue());
+
+  const inventories = eventInventories.map((eventInventory) => ({
+    eventInventory,
+    inventoryCatalogue,
+  }));
 
   return (
     <div className="flex flex-col gap-12 max-w-3xl mx-auto">
-      <h1 className="text-title">Inventory Manager</h1>
-
-      <EventInventories eventInventories={eventInventories} />
+      <EventInventories inventories={inventories} />
     </div>
   );
 };

@@ -10,17 +10,18 @@ import { getInventoryData } from "../actions/inventoryActions";
 import DeleteButton from "./DeleteButton";
 
 interface EventActionsProps {
-  id: number;
-  eventName: string;
-  eventDate: string;
-  eventEndDate: string;
-  description: string;
-  imageUrl: string | null;
-  spotifyUrl: string | null;
-  spotifyInviteUrl: string | null;
-  eventLocation: string;
-  eventTimeZone: string;
+  id?: number;
+  eventName?: string;
+  eventDate?: string;
+  eventEndDate?: string;
+  description?: string;
+  imageUrl?: string | null;
+  spotifyUrl?: string | null;
+  spotifyInviteUrl?: string | null;
+  eventLocation?: string;
+  eventTimeZone?: string;
   redirect?: string;
+  refreshOnClose?: boolean;
 }
 
 const EventActions = ({
@@ -35,6 +36,7 @@ const EventActions = ({
   eventLocation,
   eventTimeZone,
   redirect,
+  refreshOnClose = false,
 }: EventActionsProps) => {
   const router = useRouter();
   const [isEditing, setIsEditing] = useState<boolean>(false);
@@ -46,27 +48,36 @@ const EventActions = ({
     inventoryCatalogue: InventoryCatalogueItem[];
   } | null>(null);
 
+  const hasEditData =
+    id !== undefined &&
+    eventName !== undefined &&
+    eventDate !== undefined &&
+    eventEndDate !== undefined &&
+    description !== undefined &&
+    eventLocation !== undefined &&
+    eventTimeZone !== undefined;
+
   const onClose = useCallback(() => {
     setIsEditing(false);
     setIsManagingInventory(false);
     setInventoryData(null);
   }, []);
 
-  const handleInventoryClick = async () => {
+  const handleInventoryClick = async (eventId: number) => {
     setInventoryData(null);
     setIsManagingInventory(true);
     try {
-      setInventoryData(await getInventoryData(id));
+      setInventoryData(await getInventoryData(eventId));
     } catch (error) {
       console.error("getInventoryData failed:", error);
     }
   };
 
-  const handleDelete = async () => {
+  const handleDelete = async (eventId: number) => {
     const response = await fetch("/api/events", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
+      body: JSON.stringify({ id: eventId }),
     });
 
     if (!response.ok) {
@@ -83,42 +94,50 @@ const EventActions = ({
   return (
     <>
       <div className="absolute top-2 right-2 flex gap-2">
-        <button
-          onClick={handleInventoryClick}
-          className="btn-secondary py-1.5! px-2! md:py-1! md:px-1.5! bg-white! text-zinc-700! hover:bg-zinc-100!"
-        >
-          <ClipboardList size={16} />
-        </button>
-        <button
-          onClick={() => setIsEditing(true)}
-          className="btn-secondary py-1.5! px-2! md:py-1! md:px-1.5! bg-white! text-zinc-700! hover:bg-zinc-100!"
-        >
-          <Pencil size={16} className="md:w-3.5 md:h-3.5" />
-        </button>
+        {id !== undefined && (
+          <button
+            onClick={() => handleInventoryClick(id)}
+            className="btn-secondary py-1.5! px-2! md:py-1! md:px-1.5! bg-white! text-zinc-700! hover:bg-zinc-100!"
+          >
+            <ClipboardList size={16} />
+          </button>
+        )}
 
-        <DeleteButton
-          onDelete={handleDelete}
-          title="Delete Event"
-          message="Are you sure you want to delete this event? This cannot be undone."
-        />
+        {hasEditData && (
+          <>
+            <button
+              onClick={() => setIsEditing(true)}
+              className="btn-secondary py-1.5! px-2! md:py-1! md:px-1.5! bg-white! text-zinc-700! hover:bg-zinc-100!"
+            >
+              <Pencil size={16} className="md:w-3.5 md:h-3.5" />
+            </button>
+
+            <DeleteButton
+              onDelete={() => handleDelete(id)}
+              title="Delete Event"
+              message="Are you sure you want to delete this event? This cannot be undone."
+            />
+          </>
+        )}
       </div>
 
-      {isEditing && (
+      {hasEditData && isEditing && (
         <EditEventForm
           id={id}
           initialName={eventName}
           initialDate={eventDate}
           initialEndDate={eventEndDate}
           initialDescription={description}
-          initialImageUrl={imageUrl}
-          initialSpotifyUrl={spotifyUrl}
-          initialSpotifyInviteUrl={spotifyInviteUrl}
+          initialImageUrl={imageUrl ?? null}
+          initialSpotifyUrl={spotifyUrl ?? null}
+          initialSpotifyInviteUrl={spotifyInviteUrl ?? null}
           initialEventLocation={eventLocation}
           initialEventTimeZone={eventTimeZone}
           onClose={onClose}
         />
       )}
-      {isManagingInventory && (
+
+      {id !== undefined && isManagingInventory && (
         <EventInventoryModal
           key={inventoryData ? "loaded" : "loading"}
           onClose={onClose}
@@ -126,6 +145,7 @@ const EventActions = ({
           inventoryCatalogue={inventoryData?.inventoryCatalogue ?? []}
           eventId={id}
           isLoading={inventoryData === null}
+          refreshOnClose={refreshOnClose}
         />
       )}
     </>

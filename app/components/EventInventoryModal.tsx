@@ -13,13 +13,14 @@ import {
   saveInventoryOrder,
 } from "../helpers/inventoryHelpers";
 import Spinner from "./Spinner";
-
+import { useRouter } from "next/navigation";
 interface InventoryModalProps {
   onClose: () => void;
   eventInventory: EventInventoryItem[];
   inventoryCatalogue: InventoryCatalogueItem[];
   eventId: number;
   isLoading: boolean;
+  refreshOnClose?: boolean;
 }
 
 const EventInventoryModal = ({
@@ -28,11 +29,21 @@ const EventInventoryModal = ({
   inventoryCatalogue,
   eventId,
   isLoading,
+  refreshOnClose = false,
 }: InventoryModalProps) => {
   const [columns, setColumns] = useState<Columns>(
     getInventoryColumns(eventInventory),
   );
 
+  const router = useRouter();
+
+  const handleClose = () => {
+    onClose();
+
+    if (refreshOnClose) {
+      router.refresh();
+    }
+  };
   const handleDeletedItem = (itemId: number) => {
     setColumns((prev) => ({
       ...prev,
@@ -93,7 +104,7 @@ const EventInventoryModal = ({
       }}
     >
       <InventoryModalContent
-        onClose={onClose}
+        onClose={handleClose}
         inventoryCatalogue={inventoryCatalogue}
         pendingIds={columns.pending}
         inventoryIds={columns.in_inventory}

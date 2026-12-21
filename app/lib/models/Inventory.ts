@@ -86,7 +86,7 @@ export class EventInventoryClass {
     return {
       eventId: this.eventId,
       eventName: this.eventName,
-      inventory: this.inventory,
+      inventory: this.inventory.map((item) => item.toJSON()),
     };
   }
 }

@@ -1,13 +1,21 @@
-import { getInventoryData } from "../actions/inventoryActions";
-import { EventInventory } from "../lib/types";
+"use client";
+
+import Link from "next/link";
+import { EventInventory, InventoryCatalogueItem } from "../lib/types";
+import EventActions from "./EventActions";
 
 interface EventInventoryProps {
   eventInventory: EventInventory;
+  inventoryCatalogue: InventoryCatalogueItem[];
+  manageMode: boolean;
 }
 
-const EventInventoryCard = async ({ eventInventory }: EventInventoryProps) => {
-  const { eventInventory: inventoryItems, inventoryCatalogue } =
-    await getInventoryData(eventInventory.eventId);
+const EventInventoryCard = ({
+  eventInventory,
+  inventoryCatalogue,
+  manageMode,
+}: EventInventoryProps) => {
+  const inventoryItems = eventInventory.inventory;
 
   const unitQuantity = inventoryItems.reduce(
     (total, item) => total + item.quantity,
@@ -36,7 +44,11 @@ const EventInventoryCard = async ({ eventInventory }: EventInventoryProps) => {
   const itemAmount = items.length;
 
   return (
-    <article key={eventInventory.eventId} className="card">
+    <article className="card relative">
+      {manageMode && (
+        <EventActions id={eventInventory.eventId} refreshOnClose />
+      )}
+
       <h2 className="text-subtitle mb-2">{eventInventory.eventName}</h2>
 
       <p className="text-meta mb-2">
@@ -51,8 +63,9 @@ const EventInventoryCard = async ({ eventInventory }: EventInventoryProps) => {
         <section className="flex flex-col md:flex-row gap-6">
           <div className="flex flex-col">
             <h3 className="text-md font-semibold text-zinc-700 mb-2">
-              Pending items:{" "}
+              Pending items:
             </h3>
+
             <div className="flex gap-2">
               <ul className="flex flex-col mb-2">
                 {pendingItems.map((item) => (
@@ -64,8 +77,8 @@ const EventInventoryCard = async ({ eventInventory }: EventInventoryProps) => {
 
               <ul className="flex flex-col mb-2">
                 {pendingItems.map((item) => (
-                  <li key={item.id}>
-                    <p className="text-body">{item.quantity}</p>
+                  <li key={item.id} className="text-body">
+                    {item.quantity}
                   </li>
                 ))}
               </ul>
@@ -74,8 +87,9 @@ const EventInventoryCard = async ({ eventInventory }: EventInventoryProps) => {
 
           <div className="flex flex-col">
             <h3 className="text-md font-semibold text-zinc-700 mb-2">
-              Items in inventory:{" "}
+              Items in inventory:
             </h3>
+
             <div className="flex gap-2">
               <ul className="flex flex-col mb-2">
                 {itemsInInventory.map((item) => (
@@ -87,8 +101,8 @@ const EventInventoryCard = async ({ eventInventory }: EventInventoryProps) => {
 
               <ul className="flex flex-col mb-2">
                 {itemsInInventory.map((item) => (
-                  <li key={item.id}>
-                    <p className="text-body">{item.quantity}</p>
+                  <li key={item.id} className="text-body">
+                    {item.quantity}
                   </li>
                 ))}
               </ul>
@@ -96,6 +110,13 @@ const EventInventoryCard = async ({ eventInventory }: EventInventoryProps) => {
           </div>
         </section>
       )}
+
+      <Link
+        href={`/events/${eventInventory.eventId}`}
+        className="inline-block text-sm font-medium mt-4 text-violet-600 hover:text-violet-700 transition-colors"
+      >
+        View event →
+      </Link>
     </article>
   );
 };
