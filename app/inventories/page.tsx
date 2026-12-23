@@ -44,15 +44,9 @@ const InventoriesPage = async ({
 
   return (
     <div className="flex flex-col gap-12 max-w-3xl mx-auto">
-      <section className="flex flex-col gap-6">
-        <UpcomingInventories
-          inventories={inventories}
-          events={upcomingEvents}
-        />
-      </section>
-      <section className="flex flex-col gap-6">
-        <PastInventories inventories={inventories} events={pastEvents} />
-      </section>
+      <UpcomingInventories inventories={inventories} events={upcomingEvents} />
+
+      <PastInventories inventories={inventories} events={pastEvents} />
     </div>
   );
 };

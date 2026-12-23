@@ -20,10 +20,15 @@ const UpcomingEvents = ({ events }: UpcomingEventsProps) => {
   };
 
   if (events.length === 0)
-    return <p className="text-meta">No upcoming events to show.</p>;
+    return (
+      <section className="flex flex-col gap-6">
+        <h1 className="text-title">Upcoming Events</h1>
+        <p className="text-meta">No upcoming events to show.</p>;
+      </section>
+    );
 
   return (
-    <>
+    <section className="flex flex-col gap-6">
       <h1 className="text-title">Upcoming Events</h1>
       <div className="flex items-center gap-3">
         <Suspense>
@@ -70,7 +75,7 @@ const UpcomingEvents = ({ events }: UpcomingEventsProps) => {
           </li>
         ))}
       </ul>
-    </>
+    </section>
   );
 };
 

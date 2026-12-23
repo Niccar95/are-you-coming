@@ -9,10 +9,15 @@ interface PastEventsProps {
 
 const PastEvents = ({ events }: PastEventsProps) => {
   if (events.length === 0)
-    return <p className="text-meta">No past events to show.</p>;
+    return (
+      <section className="flex flex-col gap-6">
+        <h1 className="text-title">Past Events</h1>
+        <p className="text-meta">No past events to show.</p>;
+      </section>
+    );
 
   return (
-    <>
+    <section className="flex flex-col gap-6">
       <h1 className="text-title">Past Events</h1>
       <Suspense>
         <SortControls section="past" />
@@ -30,7 +35,7 @@ const PastEvents = ({ events }: PastEventsProps) => {
           </li>
         ))}
       </ul>
-    </>
+    </section>
   );
 };
 

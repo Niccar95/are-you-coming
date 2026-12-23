@@ -30,7 +30,12 @@ const UpcomingInventories = ({
   };
 
   if (events.length === 0) {
-    return <p className="text-meta">No upcoming event inventories to show.</p>;
+    return (
+      <section className="flex flex-col gap-6">
+        <h1 className="text-title">Upcoming Event Inventories</h1>
+        <p className="text-meta">No upcoming event inventories to show.</p>;
+      </section>
+    );
   }
 
   return (
