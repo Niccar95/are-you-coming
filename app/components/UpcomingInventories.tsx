@@ -29,7 +29,7 @@ const UpcomingInventories = ({
     setManageMode(!manageMode);
   };
 
-  if (inventories.length === 0) {
+  if (events.length === 0) {
     return <p className="text-meta">No upcoming event inventories to show.</p>;
   }
 

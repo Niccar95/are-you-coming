@@ -18,7 +18,7 @@ interface EventInventoriesProps {
 }
 
 const PastInventories = ({ inventories, events }: EventInventoriesProps) => {
-  if (inventories.length === 0) {
+  if (events.length === 0) {
     return <p className="text-meta">No past event inventories to show.</p>;
   }
 
