@@ -50,7 +50,7 @@ const DeleteButton = ({
       {confirmDelete && (
         <div className="modal-overlay">
           <div ref={modalRef} className="card danger-modal">
-            <h3 className="form-heading">{title}</h3>
+            <h3 className="text-subtitle mb-2">{title}</h3>
 
             <p className="text-body mb-6">{message}</p>
 

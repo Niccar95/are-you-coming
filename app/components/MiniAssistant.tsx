@@ -10,7 +10,12 @@ interface MiniAssistantProps {
   placeholder?: string;
 }
 
-const MiniAssistant = ({ isOpen, suggestion, fieldType, placeholder }: MiniAssistantProps) => {
+const MiniAssistant = ({
+  isOpen,
+  suggestion,
+  fieldType,
+  placeholder,
+}: MiniAssistantProps) => {
   const [userPrompt, setUserPrompt] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
@@ -41,18 +46,18 @@ const MiniAssistant = ({ isOpen, suggestion, fieldType, placeholder }: MiniAssis
   if (!isOpen) return null;
 
   return (
-    <div className="card p-3 flex flex-col gap-2 shadow-sm!">
+    <div className="form-card flex flex-col gap-2 shadow-sm!">
       <label htmlFor="mini-prompt" className="form-label">
         Ask Aria for a suggestion
       </label>
-      <div className="flex flex-col md:flex-row gap-2">
-        <input
+      <div className="flex flex-col gap-2">
+        <textarea
           id="mini-prompt"
           value={userPrompt}
           onChange={(e) => setUserPrompt(e.target.value)}
-          type="text"
           placeholder={placeholder ?? "e.g. A name for a birthday party..."}
-          className="form-input w-full"
+          rows={3}
+          className="form-textarea w-full"
         />
         <button
           type="button"

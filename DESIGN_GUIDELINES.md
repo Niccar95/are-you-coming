@@ -74,7 +74,7 @@ Accent card variant: `border-l-4 border-violet-500` (e.g. calendar selected even
 | `.form-input`    | Text inputs       |
 | `.form-textarea` | Textareas         |
 | `.form-label`    | Input labels      |
-| `.form-heading`  | Modal/form titles |
+| `.form-title`    | Modal/form titles |
 
 **Field structure:**
 

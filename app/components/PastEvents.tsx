@@ -19,7 +19,7 @@ const PastEvents = ({ events }: PastEventsProps) => {
       </Suspense>
       <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 list-none">
         {events.map((event) => (
-          <li key={event.id} className="grayscale opacity-80">
+          <li key={event.id} className="grayscale opacity-75">
             <EventCard
               id={event.id}
               name={event.name}

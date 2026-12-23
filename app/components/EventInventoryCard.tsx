@@ -2,18 +2,15 @@
 
 import Link from "next/link";
 import { EventInventory, InventoryCatalogueItem } from "../lib/types";
-import EventActions from "./EventActions";
 
 interface EventInventoryProps {
   eventInventory: EventInventory;
   inventoryCatalogue: InventoryCatalogueItem[];
-  manageMode: boolean;
 }
 
 const EventInventoryCard = ({
   eventInventory,
   inventoryCatalogue,
-  manageMode,
 }: EventInventoryProps) => {
   const inventoryItems = eventInventory.inventory;
 
@@ -44,11 +41,7 @@ const EventInventoryCard = ({
   const itemAmount = items.length;
 
   return (
-    <article className="card relative">
-      {manageMode && (
-        <EventActions id={eventInventory.eventId} refreshOnClose />
-      )}
-
+    <article className="card">
       <h2 className="text-subtitle mb-2">{eventInventory.eventName}</h2>
 
       <p className="text-meta mb-2">

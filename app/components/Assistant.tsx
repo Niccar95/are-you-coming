@@ -14,10 +14,6 @@ const Assistant = () => {
 
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    ScrollDown();
-  }, [visiblePrompts]);
-
   const ScrollDown = () => {
     if (bottomRef.current) {
       bottomRef.current.scrollTo({
@@ -26,6 +22,10 @@ const Assistant = () => {
       });
     }
   };
+
+  useEffect(() => {
+    ScrollDown();
+  }, [visiblePrompts]);
 
   const handlePrompt = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -122,14 +122,17 @@ const Assistant = () => {
             )}
           </div>
 
-          <form onSubmit={handlePrompt} className="form-card rounded-t-none!">
-            <input
-              type="text"
+          <form
+            onSubmit={handlePrompt}
+            className="form-card p-3! rounded-t-none!"
+          >
+            <textarea
               value={userPrompt}
               onChange={(e) => setUserPrompt(e.target.value)}
               placeholder="What do you need help with?"
-              className="form-input"
-            ></input>
+              rows={3}
+              className="form-textarea mb-2"
+            ></textarea>
             <button
               type="submit"
               className="btn-primary flex items-center justify-center gap-2"

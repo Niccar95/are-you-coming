@@ -150,7 +150,7 @@ const EditEventForm = ({
     <div className="modal-overlay">
       {loading && <Spinner />}
       <div ref={modalRef} className="form-card form-modal">
-        <h3 className="form-heading">Edit Event</h3>
+        <h3 className="form-title">Edit Event</h3>
 
         <form
           onSubmit={handleSubmit}

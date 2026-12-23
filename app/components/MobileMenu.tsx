@@ -63,6 +63,7 @@ export default function MobileMenu({ name, signOutAction }: MobileMenuProps) {
 
         <Link
           href="/inventories"
+          onClick={() => setOpen(false)}
           className="flex items-center gap-2 text-sm font-medium text-zinc-700 hover:text-violet-600 hover:bg-violet-50 px-3 py-2 rounded-md transition-colors"
         >
           <ClipboardList size={16} /> Manage Inventories

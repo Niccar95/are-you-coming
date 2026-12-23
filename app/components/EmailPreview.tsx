@@ -44,7 +44,7 @@ export const EmailPreview = ({
             className="form-input w-full"
           />
           <p className="text-xs text-zinc-400">
-            An "Extra notes" heading will be added automatically.
+            An &quot;Extra notes&quot; heading will be added automatically.
           </p>
         </div>
       ) : (

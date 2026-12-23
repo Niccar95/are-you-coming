@@ -71,7 +71,7 @@ const ResponseUpdateForm = ({
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-3">
         {loading && <Spinner />}
 
-        <h3 className="form-heading">Update your response, {response.name}</h3>
+        <h3 className="form-title">Update your response, {response.name}</h3>
 
         <div className="flex flex-col gap-2">
           <label className="flex items-center gap-2 form-label cursor-pointer">

@@ -34,8 +34,6 @@ const RootLayout = async ({
 }>) => {
   const session = await auth();
 
-  if (!session) return null;
-
   return (
     <html lang="en" className={plusJakarta.variable}>
       <body className="antialiased">

@@ -74,9 +74,9 @@ const AttendeeForm = ({ eventId, eventData }: EventFormProps) => {
 
   return (
     <div className="form-card mt-8">
-      <form onSubmit={submitAttendance} className="flex flex-col gap-4 p-3 ">
+      <form onSubmit={submitAttendance} className="flex flex-col gap-4 p-3">
         {loading && <Spinner />}
-        <h3 className="form-heading">Are you coming?</h3>
+        <h3 className="form-title">Are you coming?</h3>
         <div className="flex flex-col gap-2">
           <label htmlFor="name" className="form-label">
             Name <span className="text-red-500">*</span>

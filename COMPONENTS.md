@@ -45,7 +45,7 @@ hover:scale-[1.02] transition-all duration-300
 ```jsx
 <div className="modal-overlay">
   <div ref={modalRef} className="form-card w-full max-w-[size]">
-    <h3 className="form-heading">Title</h3>
+    <h3 className="form-title">Title</h3>
     {content}
   </div>
 </div>

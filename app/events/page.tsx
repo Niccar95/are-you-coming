@@ -1,10 +1,6 @@
 import { getEvents } from "../services/eventService";
 
-import {
-  filterUpcomingEvents,
-  filterPastEvents,
-  sortByDate,
-} from "../helpers/eventHelpers";
+import { getSortedEventGroups } from "../helpers/eventHelpers";
 import UpcomingEvents from "../components/UpcomingEvents";
 import { toPlainObjects } from "../utils/toPlainObject";
 import PastEvents from "../components/PastEvents";
@@ -20,11 +16,11 @@ const EventsPage = async ({
 
   const allEvents = toPlainObjects(events);
 
-  const upcomingEvents = filterUpcomingEvents(allEvents);
-  const pastEvents = filterPastEvents(allEvents);
-
-  sortByDate(upcomingEvents, sortUpcomingEvent);
-  sortByDate(pastEvents, sortPastEvent);
+  const { upcomingEvents, pastEvents } = getSortedEventGroups(
+    allEvents,
+    sortUpcomingEvent,
+    sortPastEvent,
+  );
 
   return (
     <div className="flex flex-col gap-12 max-w-3xl mx-auto">

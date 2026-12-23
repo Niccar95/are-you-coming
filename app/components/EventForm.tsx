@@ -42,7 +42,13 @@ const EventForm = ({ selectedDate }: FormProps) => {
   const inputFileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setEventTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+    const timeout = setTimeout(() => {
+      setEventTimeZone(timezone);
+    }, 0);
+
+    return () => clearTimeout(timeout);
   }, []);
 
   const toggleEventForm = () => {
@@ -165,7 +171,7 @@ const EventForm = ({ selectedDate }: FormProps) => {
       {openEventForm && (
         <div className="modal-overlay">
           <div ref={formRef} className="form-card form-modal">
-            <h3 className="form-heading">Create Event</h3>
+            <h3 className="form-title">Create Event</h3>
             <form
               onSubmit={addNewEvent}
               className="flex flex-col gap-4 p-3 overflow-y-auto"
