@@ -257,10 +257,10 @@ const Calendar = ({ allEvents }: EventListProps) => {
                           </p>
                         </time>
                         {event.eventLocation && (
-                          <span className="bg-violet-100 text-violet-700 text-xs font-medium px-3 py-1 rounded-full inline-flex items-center gap-1 max-w-full">
+                          <div className="bg-violet-100 text-violet-700 text-xs font-medium px-3 py-1 rounded-full inline-flex items-center gap-1 max-w-full">
                             <MapPin size={12} className="shrink-0" />
                             <p className="truncate">{event.eventLocation}</p>
-                          </span>
+                          </div>
                         )}
                       </div>
                       {event.description && (

@@ -21,7 +21,6 @@ interface EventActionsProps {
   eventLocation?: string;
   eventTimeZone?: string;
   redirect?: string;
-  refreshOnClose?: boolean;
 }
 
 const EventActions = ({
@@ -36,7 +35,6 @@ const EventActions = ({
   eventLocation,
   eventTimeZone,
   redirect,
-  refreshOnClose = false,
 }: EventActionsProps) => {
   const router = useRouter();
   const [isEditing, setIsEditing] = useState<boolean>(false);
@@ -145,7 +143,6 @@ const EventActions = ({
           inventoryCatalogue={inventoryData?.inventoryCatalogue ?? []}
           eventId={id}
           isLoading={inventoryData === null}
-          refreshOnClose={refreshOnClose}
         />
       )}
     </>

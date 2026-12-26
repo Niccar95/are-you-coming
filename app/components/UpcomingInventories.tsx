@@ -78,9 +78,7 @@ const UpcomingInventories = ({
                 eventInventory={eventInventory}
                 inventoryCatalogue={inventoryCatalogue}
               />
-              {manageMode && (
-                <EventActions id={eventInventory.eventId} refreshOnClose />
-              )}
+              {manageMode && <EventActions id={eventInventory.eventId} />}
             </li>
           );
         })}

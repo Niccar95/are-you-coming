@@ -20,7 +20,6 @@ interface InventoryModalProps {
   inventoryCatalogue: InventoryCatalogueItem[];
   eventId: number;
   isLoading: boolean;
-  refreshOnClose?: boolean;
 }
 
 const EventInventoryModal = ({
@@ -29,7 +28,6 @@ const EventInventoryModal = ({
   inventoryCatalogue,
   eventId,
   isLoading,
-  refreshOnClose = false,
 }: InventoryModalProps) => {
   const [columns, setColumns] = useState<Columns>(
     getInventoryColumns(eventInventory),
@@ -40,9 +38,7 @@ const EventInventoryModal = ({
   const handleClose = () => {
     onClose();
 
-    if (refreshOnClose) {
-      router.refresh();
-    }
+    router.refresh();
   };
   const handleDeletedItem = (itemId: number) => {
     setColumns((prev) => ({

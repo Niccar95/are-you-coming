@@ -8,6 +8,7 @@ import {
   UserPlus,
   MapPin,
   Clock,
+  Package,
 } from "lucide-react";
 import AttendeeForm from "@/app/components/AttendeeForm";
 import CountDown from "@/app/components/CountDown";
@@ -25,6 +26,8 @@ import {
   formatTimeForUI,
 } from "@/app/utils/dateTimeFormatters";
 import { notFound } from "next/navigation";
+import { getInventoryData } from "@/app/actions/inventoryActions";
+import { Armchair, CupSoda, PartyPopper, Pizza } from "lucide-react";
 
 const EventPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
@@ -34,10 +37,29 @@ const EventPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const event = await getEventById(eventId);
   if (!event) notFound();
 
-  const [eventAttendees, session] = await Promise.all([
-    getAttendeesByEventId(eventId),
-    auth(),
-  ]);
+  const [eventAttendees, session, { eventInventory, inventoryCatalogue }] =
+    await Promise.all([
+      getAttendeesByEventId(eventId),
+      auth(),
+      getInventoryData(eventId),
+    ]);
+
+  const categories = [
+    ...new Set(
+      inventoryCatalogue
+        .filter((item) =>
+          eventInventory.some((row) => row.inventoryItemId === item.id),
+        )
+        .map((item) => item.category),
+    ),
+  ];
+
+  const CATEGORY_ICONS = {
+    Food: Pizza,
+    Drinks: CupSoda,
+    Decorations: PartyPopper,
+    Equipment: Armchair,
+  };
 
   const isOwner =
     !!session?.user?.id && String(event.userId) === String(session.user.id);
@@ -129,10 +151,10 @@ const EventPage = async ({ params }: { params: Promise<{ id: string }> }) => {
               {event.timeZone.replace(/_/g, " ")})
             </time>
             {event.eventLocation && (
-              <span className={`${badgeClass} m-0 max-w-full`}>
+              <div className={`${badgeClass} m-0 max-w-full`}>
                 <MapPin size={12} className="shrink-0" />
                 <p className="truncate">{event.eventLocation}</p>
-              </span>
+              </div>
             )}
           </div>
         </figcaption>
@@ -159,6 +181,27 @@ const EventPage = async ({ params }: { params: Promise<{ id: string }> }) => {
               <FileText size={18} /> Event description
             </h2>
             <p className="text-body leading-relaxed">{event.description}</p>
+          </div>
+        )}
+
+        {categories.length > 0 && (
+          <div>
+            <h2 className="mt-8 mb-4 text-subtitle flex items-center gap-2">
+              <Package size={18} /> Provided by the host
+            </h2>
+            <ul className="flex flex-wrap gap-2 list-none">
+              {categories.map((category) => {
+                const Icon = CATEGORY_ICONS[category];
+                return (
+                  <li key={category}>
+                    <div className="bg-violet-100 text-violet-700 text-xs font-medium px-3 py-1 rounded-full inline-flex items-center gap-1 max-w-full">
+                      <Icon size={12} className="shrink-0" />
+                      <p className="truncate">{category}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         )}
 

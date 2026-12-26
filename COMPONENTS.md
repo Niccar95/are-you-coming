@@ -116,11 +116,10 @@ Selected state: `border-violet-400 text-violet-600`
 ### Standard pill — icon + text:
 
 ```jsx
-<span className="bg-violet-100 text-violet-700 text-xs font-medium px-3 py-1 rounded-full inline-flex items-center gap-1 max-w-full">
+<div className="bg-violet-100 text-violet-700 text-xs font-medium px-3 py-1 rounded-full inline-flex items-center gap-1 max-w-full">
   <Icon size={12} className="shrink-0" />
-
-  <p className="truncate">Text</p>
-</span>
+  <p className="truncate">{category}</p>
+</div>
 ```
 
 For `<time>` elements use the same classes with `<time>` tag instead of `<span>`.
