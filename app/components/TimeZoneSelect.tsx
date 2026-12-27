@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface TimeZoneSelectProps {
   value: string;
@@ -8,13 +8,10 @@ interface TimeZoneSelectProps {
 }
 
 const TimeZoneSelect = ({ value, onChange }: TimeZoneSelectProps) => {
-  const [timezones, setTimezones] = useState<string[]>([]);
   const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(false);
 
-  useEffect(() => {
-    setTimezones(Intl.supportedValuesOf("timeZone"));
-  }, []);
+  const timezones = Intl.supportedValuesOf("timeZone");
 
   const filteredTimezones = timezones.filter((timezone) =>
     timezone.toLowerCase().includes(search.toLowerCase()),
@@ -31,9 +28,10 @@ const TimeZoneSelect = ({ value, onChange }: TimeZoneSelectProps) => {
       <label htmlFor="eventTimezone" className="form-label mb-1">
         Event Timezone (Optional)
       </label>
+
       <p className="text-xs text-zinc-400">
         Only change this if your event takes place in a different timezone.
-        Otherwise, we'll use your local timezone.
+        Otherwise, we&apos;ll use your local timezone.
       </p>
 
       <input
@@ -45,6 +43,7 @@ const TimeZoneSelect = ({ value, onChange }: TimeZoneSelectProps) => {
           setIsOpen(true);
           setSearch("");
         }}
+        onBlur={() => {}}
         placeholder="Search timezone..."
         autoComplete="off"
         className="form-input"

@@ -27,10 +27,11 @@ const DashboardPage = async () => {
   const allEvents = toPlainObjects(events);
   const responseLogs = await getResponseLogs();
   const upcomingEvents = filterUpcomingEvents(allEvents);
+  const pastEvents = filterPastEvents(allEvents);
 
   const totalCount = allEvents.length;
   const upcomingCount = upcomingEvents.length;
-  const pastCount = filterPastEvents(allEvents).length;
+  const pastCount = pastEvents.length;
 
   return (
     <div

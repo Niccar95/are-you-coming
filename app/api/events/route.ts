@@ -80,6 +80,7 @@ export const PATCH = async (req: NextRequest) => {
     spotify_url,
     spotify_invite_url,
     event_location,
+    event_timezone,
   } = await req.json();
 
   if (
@@ -88,7 +89,8 @@ export const PATCH = async (req: NextRequest) => {
     !event_date ||
     !event_end_date ||
     !description ||
-    !event_location
+    !event_location ||
+    !event_timezone
   ) {
     return NextResponse.json(
       { error: "Missing required fields." },
@@ -114,6 +116,7 @@ export const PATCH = async (req: NextRequest) => {
     spotify_url || null,
     spotify_invite_url || null,
     event_location,
+    event_timezone,
   );
 
   return NextResponse.json(event, { status: 200 });

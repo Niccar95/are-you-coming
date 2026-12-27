@@ -121,6 +121,7 @@ export const updateEvent = async (
   spotifyUrl: string | null,
   spotifyInviteUrl: string | null,
   eventLocation: string,
+  timezone: string,
 ): Promise<EventClass> => {
   const { rows: existing } = await pool.query(
     "SELECT image_url FROM events WHERE id = $1",
@@ -130,7 +131,7 @@ export const updateEvent = async (
   if (oldImageUrl && oldImageUrl !== imageUrl) await del(oldImageUrl);
 
   const { rows } = await pool.query(
-    "UPDATE events SET name = $1, event_date = $2, event_end_date = $3, description = $4, image_url = $5, spotify_url = $6, spotify_invite_url = $7, event_location = $8 WHERE id = $9 RETURNING *",
+    "UPDATE events SET name = $1, event_date = $2, event_end_date = $3, description = $4, image_url = $5, spotify_url = $6, spotify_invite_url = $7, event_location = $8, timezone = $9 WHERE id = $10 RETURNING *",
     [
       name,
       eventDate,
@@ -140,6 +141,7 @@ export const updateEvent = async (
       spotifyUrl,
       spotifyInviteUrl,
       eventLocation,
+      timezone,
       id,
     ],
   );
